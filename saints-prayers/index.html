@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>صلوات القديسين</title>
+<meta name="description" content="صلوات القديسين للقمص تادرس يعقوب ملطي، قارئ مريح للعين">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="صلوات القديسين">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>:root{padding-top:0;padding-bottom:0}[hidden]{display:none!important}img{max-width:100%}</style>
+</head>
+<body>
+
+<meta name="theme-color" content="#efe4cc">
+<style>
+/* Layout: one full-screen reading surface. Pages flow right-to-left like a printed Arabic book;
+   menus slide over the page and never resize it. */
+:root {
+  --bg: #efe4cc;        /* sepia paper */
+  --fg: #3a2e22;        /* warm ink */
+  --muted: #8a7559;
+  --rule: #d8c7a6;
+  --lapis: #2f4d86;     /* titles: lapis of Coptic icons */
+  --gold: #a9802f;      /* ornaments and stars */
+  --chrome: #e6d8bb;
+  --chrome-fg: #3a2e22;
+  --hl: rgba(169,128,47,.22);
+  --f-text: "Amiri", "Noto Naskh Arabic", "Traditional Arabic", serif;
+  --f-title: "Aref Ruqaa", "Amiri", serif;
+  --f-ui: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+  --fs: 22px;
+  --lh: 1.95;
+  --dim: 0;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1d1a16; --fg: #d8c9ad; --muted: #8f7f66; --rule: #3a332a;
+    --lapis: #93acdb; --gold: #c9a45c; --chrome: #26221d; --chrome-fg: #e2d5bc;
+    --hl: rgba(201,164,92,.18); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1d1a16; --fg: #d8c9ad; --muted: #8f7f66; --rule: #3a332a;
+  --lapis: #93acdb; --gold: #c9a45c; --chrome: #26221d; --chrome-fg: #e2d5bc;
+  --hl: rgba(201,164,92,.18); color-scheme: dark;
+}
+/* explicit reader skins chosen inside the app win over the host theme */
+html[data-skin="paper"] { --bg:#efe4cc; --fg:#3a2e22; --muted:#8a7559; --rule:#d8c7a6; --lapis:#2f4d86; --gold:#a9802f; --chrome:#e6d8bb; --chrome-fg:#3a2e22; --hl:rgba(169,128,47,.22); color-scheme: light; }
+html[data-skin="white"] { --bg:#fbfaf6; --fg:#24211d; --muted:#857a6c; --rule:#e2ddd2; --lapis:#2d4a80; --gold:#9c7a33; --chrome:#f0ede6; --chrome-fg:#24211d; --hl:rgba(156,122,51,.18); color-scheme: light; }
+html[data-skin="night"] { --bg:#1d1a16; --fg:#d8c9ad; --muted:#8f7f66; --rule:#3a332a; --lapis:#93acdb; --gold:#c9a45c; --chrome:#26221d; --chrome-fg:#e2d5bc; --hl:rgba(201,164,92,.18); color-scheme: dark; }
+html[data-skin="black"] { --bg:#000; --fg:#b3a385; --muted:#6f6352; --rule:#2a251e; --lapis:#8597c0; --gold:#a88a4e; --chrome:#121110; --chrome-fg:#c7b796; --hl:rgba(168,138,78,.2); color-scheme: dark; }
+
+html, body { height: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: var(--f-ui); overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color .3s, color .3s;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 6px; }
+
+/* ---------- reading surface ---------- */
+#app { position: fixed; inset: 0; display: flex; flex-direction: column; direction: rtl; }
+.run { height: 34px; flex: none; display: flex; align-items: center; justify-content: center; gap: 12px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  color: var(--muted); font-size: 12.5px; white-space: nowrap; overflow: hidden; font-variant-numeric: tabular-nums; }
+.run.top { padding-top: env(safe-area-inset-top, 0px); height: calc(34px + env(safe-area-inset-top, 0px)); }
+.run.bottom { padding-bottom: env(safe-area-inset-bottom, 0px); height: calc(34px + env(safe-area-inset-bottom, 0px)); justify-content: space-between; }
+.run .t { overflow: hidden; text-overflow: ellipsis; }
+#stage { flex: 1; min-height: 0; position: relative;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+#pager { position: absolute; inset: 0; margin: 0 auto; overflow: hidden; touch-action: pan-y; }
+#flow { direction: rtl; height: 100%; box-sizing: border-box; will-change: transform;
+  font-family: var(--f-text); font-size: var(--fs); line-height: var(--lh); color: var(--fg);
+  text-align: justify; text-justify: inter-word; hyphens: none; font-feature-settings: "kern", "liga"; }
+#flow.anim { transition: transform .32s cubic-bezier(.25,.8,.3,1); }
+body.paged #flow { column-fill: auto; }
+body.scroll #pager { overflow-y: auto; overscroll-behavior: contain; touch-action: auto; }
+body.scroll #flow { height: auto; padding-block: 8px 40vh; }
+#dim { position: fixed; inset: 0; background: #000; opacity: var(--dim); pointer-events: none; z-index: 40; }
+
+/* book typography */
+#flow p { margin: 0 0 .55em; orphans: 2; widows: 2; }
+#flow p.star { position: relative; padding-inline-start: 1.15em; }
+#flow p.star::before { content: "❖"; position: absolute; inset-inline-start: 0; top: .1em; color: var(--gold); font-size: .62em; line-height: inherit; }
+#flow .ln { display: block; text-align: start; }
+#flow p.intro { font-size: .86em; color: var(--muted); line-height: 1.85; }
+#flow b { font-weight: 700; color: var(--lapis); }
+#flow h3.sub { font-family: var(--f-text); font-weight: 700; font-size: 1.02em; color: var(--lapis); margin: .9em 0 .4em; text-align: center; text-wrap: balance; break-after: avoid; }
+#flow .sec { break-before: column; -webkit-column-break-before: always; }
+body.scroll #flow .sec { padding-top: 2.2em; }
+#flow .head { text-align: center; padding-top: .6em; margin-bottom: 1em; break-inside: avoid; break-after: avoid; }
+#flow .head .no { font-family: var(--f-ui); font-size: .5em; letter-spacing: .02em; color: var(--muted); }
+#flow .head h2 { font-family: var(--f-title); font-weight: 700; color: var(--lapis); font-size: 1.42em; line-height: 1.5; margin: .15em 0 0; text-wrap: balance; }
+#flow .head .st { font-size: .9em; color: var(--muted); margin-top: .2em; text-wrap: balance; }
+#flow .orn { display: block; margin: .55em auto 0; width: 6.5em; height: .9em; color: var(--gold); }
+#flow .notes { margin-top: 1.4em; padding-top: .6em; border-top: 1px solid var(--rule); width: 40%; }
+#flow .notes p { font-family: var(--f-ui); font-size: .55em; line-height: 1.7; color: var(--muted); width: 250%; text-align: start; margin: 0 0 .3em; }
+#flow .amen { display: block; text-align: center; color: var(--gold); margin-top: .4em; font-size: .8em; letter-spacing: .4em; }
+#flow [data-b].mark { background: var(--hl); border-radius: 4px; box-shadow: 0 0 0 4px var(--hl); }
+
+/* cover */
+#flow .cover { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: .3em; break-after: column; -webkit-column-break-after: always; }
+body.scroll #flow .cover { height: auto; min-height: 60vh; }
+.cover .frame { border: 1px solid var(--gold); outline: 1px solid var(--gold); outline-offset: 5px; padding: 1.6em 1.2em; width: min(100%, 15em); box-sizing: border-box; }
+.cover .cross { width: 2.2em; height: 2.2em; color: var(--gold); }
+.cover h1 { font-family: var(--f-title); font-weight: 700; font-size: 2.1em; color: var(--lapis); margin: .25em 0 .1em; line-height: 1.4; }
+.cover .by { font-size: .95em; color: var(--fg); }
+.cover .hint { font-family: var(--f-ui); font-size: .55em; color: var(--muted); margin-top: 1.6em; line-height: 1.8; }
+
+/* ---------- chrome (overlays) ---------- */
+.bar { position: fixed; left: 0; right: 0; z-index: 50; background: var(--chrome); color: var(--chrome-fg);
+  display: flex; align-items: center; gap: 4px; direction: rtl;
+  padding-left: max(10px, env(safe-area-inset-left, 0px)); padding-right: max(10px, env(safe-area-inset-right, 0px));
+  box-shadow: 0 0 0 1px var(--rule); transition: transform .25s ease, opacity .25s ease; }
+.bar.top { top: 0; padding-top: env(safe-area-inset-top, 0px); height: calc(54px + env(safe-area-inset-top, 0px)); }
+.bar.bottom { bottom: 0; flex-direction: column; align-items: stretch; gap: 6px; padding-top: 10px; padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
+body:not(.chrome) .bar.top { transform: translateY(-105%); opacity: 0; pointer-events: none; }
+body:not(.chrome) .bar.bottom { transform: translateY(105%); opacity: 0; pointer-events: none; }
+.bar .title { flex: 1; min-width: 0; text-align: center; font-weight: 500; font-size: 14.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ib { width: 44px; height: 44px; flex: none; display: grid; place-items: center; border: 0; background: transparent; border-radius: 12px; cursor: pointer; }
+.ib:hover { background: color-mix(in srgb, var(--chrome-fg) 8%, transparent); }
+.ib svg { width: 23px; height: 23px; }
+.ib.on svg { color: var(--gold); }
+.prog { display: flex; align-items: center; gap: 12px; font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.prog input { flex: 1; min-width: 0; accent-color: var(--gold); direction: rtl; }
+.prog span { white-space: nowrap; }
+
+/* sheets */
+.scrim { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,.28); opacity: 0; pointer-events: none; transition: opacity .25s; }
+.scrim.open { opacity: 1; pointer-events: auto; }
+.sheet { position: fixed; z-index: 70; background: var(--chrome); color: var(--chrome-fg); direction: rtl; transition: transform .3s cubic-bezier(.25,.8,.3,1); }
+#toc { top: 0; bottom: 0; right: 0; width: min(88vw, 400px); transform: translateX(105%); display: flex; flex-direction: column;
+  padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); padding-right: env(safe-area-inset-right, 0px);
+  box-shadow: -1px 0 0 var(--rule); }
+#toc.open { transform: none; }
+#settings { left: 0; right: 0; bottom: 0; transform: translateY(105%); border-radius: 18px 18px 0 0; max-height: 82vh; overflow-y: auto;
+  padding: 8px max(18px, env(safe-area-inset-right, 0px)) calc(18px + env(safe-area-inset-bottom, 0px)) max(18px, env(safe-area-inset-left, 0px)); }
+#settings.open { transform: none; }
+@media (min-width: 720px) { #settings { left: auto; right: 50%; width: 460px; transform: translate(50%, 105%); } #settings.open { transform: translate(50%, 0); } }
+.grab { width: 40px; height: 4px; border-radius: 4px; background: var(--rule); margin: 4px auto 12px; }
+.sh-head { display: flex; align-items: center; gap: 8px; padding: 10px 14px 6px; }
+.sh-head h2 { margin: 0; font-size: 17px; font-weight: 600; flex: 1; }
+.tabs { display: flex; gap: 6px; padding: 4px 14px 10px; }
+.tab { flex: 1; border: 1px solid var(--rule); background: transparent; padding: 8px; border-radius: 10px; cursor: pointer; font-size: 14px; }
+.tab[aria-selected="true"] { background: var(--bg); border-color: var(--gold); font-weight: 600; }
+.list { flex: 1; overflow-y: auto; padding: 0 8px 16px; overscroll-behavior: contain; }
+.item { display: grid; grid-template-columns: 2.2em 1fr auto; gap: 2px 10px; align-items: baseline; width: 100%; text-align: right; border: 0; background: transparent; padding: 11px 8px; border-radius: 12px; cursor: pointer; }
+.item:hover { background: color-mix(in srgb, var(--chrome-fg) 6%, transparent); }
+.item.cur { background: var(--bg); }
+.item .n { color: var(--gold); font-variant-numeric: tabular-nums; font-size: 13px; grid-row: span 2; }
+.item .nm { font-family: var(--f-title); font-size: 18px; color: var(--lapis); line-height: 1.5; min-width: 0; }
+.item .pg { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.item .pv { grid-column: 2 / 4; font-family: var(--f-text); font-size: 14.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.empty { color: var(--muted); font-size: 14px; text-align: center; padding: 30px 20px; line-height: 1.9; }
+.bm-del { border: 0; background: transparent; color: var(--muted); cursor: pointer; padding: 4px 8px; border-radius: 8px; font-size: 13px; }
+
+.row { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+.row:last-child { border-bottom: 0; }
+.row > label, .row > .lb { width: 74px; flex: none; font-size: 14px; color: var(--muted); }
+.row .ctl { flex: 1; min-width: 0; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.seg { display: flex; flex: 1; border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; }
+.seg button { flex: 1; border: 0; background: transparent; padding: 9px 4px; cursor: pointer; font-size: 13.5px; min-width: 0; }
+.seg button + button { border-inline-start: 1px solid var(--rule); }
+.seg button[aria-pressed="true"] { background: var(--bg); font-weight: 600; box-shadow: inset 0 -2px 0 var(--gold); }
+.swatches { display: flex; gap: 6px; flex-wrap: wrap; justify-content: space-between; }
+.sw { width: 46px; display: flex; flex-direction: column; align-items: center; gap: 4px; border: 0; background: none; cursor: pointer; font-size: 11.5px; color: var(--muted); padding: 0; }
+.sw i { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-family: var(--f-text); font-size: 17px; box-shadow: 0 0 0 1px var(--rule); }
+.sw[aria-pressed="true"] i { box-shadow: 0 0 0 2px var(--chrome), 0 0 0 4px var(--gold); }
+.sw[aria-pressed="true"] { color: var(--chrome-fg); font-weight: 600; }
+.stepper { display: flex; align-items: center; gap: 6px; flex: 1; }
+.stepper button { width: 44px; height: 40px; border: 1px solid var(--rule); background: transparent; border-radius: 10px; cursor: pointer; font-family: var(--f-text); }
+.stepper output { flex: 1; text-align: center; font-variant-numeric: tabular-nums; font-size: 14px; }
+input[type="range"] { accent-color: var(--gold); }
+.row input[type="range"] { flex: 1; min-width: 0; }
+.switch { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex: 1; font-size: 13.5px; }
+.switch input { width: 22px; height: 22px; accent-color: var(--gold); }
+.fonts button { font-size: 17px; }
+.toast { position: fixed; left: 50%; bottom: calc(90px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 20px); z-index: 90; background: var(--fg); color: var(--bg);
+  padding: 9px 16px; border-radius: 22px; font-size: 13.5px; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; direction: rtl; white-space: nowrap; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+@media (prefers-reduced-motion: reduce) { #flow.anim, .bar, .sheet, .scrim, body { transition: none !important; } }
+</style>
+
+<div id="app">
+  <div class="run top"><span class="t" id="runTitle">صلوات القديسين</span></div>
+  <div id="stage"><div id="pager" aria-live="polite"><div id="flow"></div></div></div>
+  <div class="run bottom"><span id="runLeft"></span><span id="runPage"></span></div>
+</div>
+<div id="dim"></div>
+
+<header class="bar top" id="topbar">
+  <button class="ib" id="bToc" aria-label="الفهرس والعلامات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+  <div class="title" id="barTitle">صلوات القديسين</div>
+  <button class="ib" id="bMark" aria-label="علامة على هذه الصفحة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/></svg></button>
+  <button class="ib" id="bSet" aria-label="إعدادات القراءة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19 8 6l5 13M4.8 14.5h6.4"/><path d="M14.5 19l3.2-8 3.3 8M15.6 16.5h4.2"/></svg></button>
+</header>
+<footer class="bar bottom" id="botbar">
+  <div class="prog"><span id="pgNow"></span><input type="range" id="slider" min="0" max="0" value="0" aria-label="الانتقال لصفحة"><span id="pgPct"></span></div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="sheet" id="toc" aria-label="الفهرس" aria-hidden="true">
+  <div class="sh-head"><h2>صلوات القديسين</h2>
+    <button class="ib" id="bTocClose" aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="tabC" aria-selected="true">الفهرس</button>
+    <button class="tab" role="tab" id="tabB" aria-selected="false">العلامات</button>
+  </div>
+  <div class="list" id="tocList"></div>
+  <div class="list" id="bmList" hidden></div>
+</aside>
+
+<section class="sheet" id="settings" aria-label="إعدادات القراءة" aria-hidden="true">
+  <div class="grab"></div>
+  <div class="row"><span class="lb">لون الصفحة</span><div class="ctl swatches" id="skins"></div></div>
+  <div class="row"><span class="lb">حجم الخط</span><div class="ctl stepper">
+    <button id="fsDn" aria-label="تصغير الخط" style="font-size:15px">أ</button><output id="fsOut"></output><button id="fsUp" aria-label="تكبير الخط" style="font-size:24px">أ</button></div></div>
+  <div class="row"><span class="lb">نوع الخط</span><div class="ctl"><div class="seg fonts" id="fonts"></div></div></div>
+  <div class="row"><span class="lb">المسافات</span><div class="ctl"><div class="seg" id="spacing"></div></div></div>
+  <div class="row"><span class="lb">الهوامش</span><div class="ctl"><div class="seg" id="margins"></div></div></div>
+  <div class="row"><span class="lb">طريقة القراءة</span><div class="ctl"><div class="seg" id="modes"></div></div></div>
+  <div class="row"><label for="dimR">تخفيف الإضاءة</label><div class="ctl"><input type="range" id="dimR" min="0" max="60" step="5" value="0"></div></div>
+  <div class="row"><span class="lb">أثناء الصلاة</span><div class="ctl"><label class="switch" for="wake"><span>إبقاء الشاشة مضاءة</span><input type="checkbox" id="wake"></label></div></div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="cross" viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 4v32M4 20h32"/><path d="M16 4h8M16 36h8M4 16v8M36 16v8"/><circle cx="20" cy="20" r="4.2"/></g></symbol>
+  <symbol id="orn" viewBox="0 0 130 18"><g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"><path d="M4 9h44M82 9h44"/><path d="M65 2v14M58 9h14"/><path d="M61 4.5h8M61 13.5h8M60.5 5v8M69.5 5v8" stroke-width=".9"/><circle cx="52" cy="9" r="1.6" fill="currentColor" stroke="none"/><circle cx="78" cy="9" r="1.6" fill="currentColor" stroke="none"/></g></symbol>
+</svg>
+
+<script id="book" type="application/json">{"title":"صلوات القديسين","author":"القمص تادرس يعقوب ملطى","sections":[{"t":"صلاة للقدّيس أغسطينوس","b":[{"h":"إلهي... ليتني أعرفك، يا من أنت تعرفني، ليتني أعرفك يا قوّة نفسي! كشف لي عن ذاتك، يا معزّي نفسي!..."},{"h":"ليتني أعاينك يا ضياء عيناي!..."},{"h":"أَسْرِع يا بهجة نفسي، لأتأمل فيك يا سرور قلبي!..."},{"h":"ألهمني حبّك، فأنت هو حياتي!..."},{"h":"أشرق عليَّ، ففيك يكمن فرحي الحقيقي. فيك عذوبة راحتي. فيك حياتي. فيك كمال مجدي!..."},{"h":"ليتني أجدك، يا شهوة قلبي!..."},{"h":"ليتني اقتنيك، يا حبيبي!..."},{"h":"لا تترك أحضاني، أيّها العريس السمائي، فعند حلولك ينتاب كياني كلّه - داخلي وخارجي - نشوة فائقة علويّة!..."},{"h":"هبني ذاتك، أيّها الملكوت الأبدي، حتى أتمتّع بك أيّها الحياة المبارك. يا تهليل نفسي غير المدرك!..."},{"h":"\"أحبّك يا رب قوّتي؛ الرب صخرتي وحصني ومنقذي\" (مز ١٨: ١)."},{"h":"نعم. أعني كي أحبّك، فأنت هو إلهي. أنت حامي. أنت حصني المنيع. أنت رجائي العذب في وسط ضيقاتي..."},{"h":"لألتصق بك، فأنت هو الخير وحده، وبدونك ليس للخير وجود! لتكن أنت كل سعادتي، يا كلي الصلاح!..."},{"h":"افتح أعماق أذني، فأسمعك أيّها الكلمة الإلهي، يا من يخترق نفسي كسيفٍ ذي حدين!..."},{"h":"آه! يا إلهي! أَرعِدْ من سمائك بصوتك القوي (مز ١١: ١٣)! ليزأر البحر وكل أمواجه، لتتزلزل الأرض وليرتعب كل ما عليها. أنزل عليهما بالصواعق فيتبدّد كل شك فيهما. وفي النهاية اكشف لأذني أعماق المياه وأسّس المسكونة (مز ١٨: ١٥)."},{"h":"أيها النور غير المنظور، هب لي عينين تستطيعان معاينتك!"},{"h":"يا رائحة الحياة الإلهي، هب لي حاسة جديدة للشم تجذبني نحو رائحة أطيابك الذكيّة!..."},{"h":"ربي... نّقِ في حاسة التذوّق حتى تقدر أن تتذوّقك، وتتعرّف عليك، وتكتشف غنى لذّتك المدخّرة لكل من يرتشف رحيق محبّتك!..."},{"h":"هب لي قلبًا لا ينبض إلا بحبّك، ونفسًا تعشقك، وروحًا أمينًا لذكراك، وفكرًا يدرك غور أسرارك، وعقلاً يستريح فيك ويتّحد بحكمتك المحيية دائمًا، ويعرف كيف يحبّك بتقوى، أيّها الحب المذخّر فيك كل حكمة!"},{"h":"أيها الحياة، لمجدك يحيا كل مخلوق. لقد وهبتني الحياة، وفيك حياتي. بك أحيا، وبدونك أموت!..."},{"h":"بك أقوم، وبدونك أهلك!..."},{"h":"بك أَمْتلئ فرحًا، وبدونك أهلك حزنًا!..."},{"h":"أنت هو الحياة، مصدر الحياة، ليس شيء يوازي وداعتك وجمالك!..."},{"h":"أتوسّل إليك: أخبرني أين أنت؟! أين ألقاك، فأختفي فيك بالكليّة، ولا أوجد إلاّ فيك!"},{"h":"آه! أَسرِع، وأجعل من نفسي مسكنًا لك، ومن قلبي مستقرًا..."},{"h":"تعال... فإنّي مريض حبًا. بُعدي عنك هو موت لي، وذكرك يُحيي نفسي!..."},{"h":"رائحتك تعيد لي قوّتي، وذكراكً يخفّف آلامي، ظهورك شبع لي!"},{"h":"يا حياة نفسي... قلبي يجري وراءك، ويذوب عند تذكر خيراتك. متى يحين رحيلي إلى ملكوتك؟! متى أحظى بمعاينة جمالك، أيّها الحياة، سعادة قلبي!"},{"h":"لماذا تحجب وجهك عنّي، يا سعادة نفسي الوحيد؟!"},{"h":"أين تختفي يا رب الجمال، يا نهاية كل طموحي؟"},{"h":"رائحتك التي أتنسمها تسكرني بالحياة والدهش، هذا رغم إنّني لم أرك بعد، لأنّه مكتوب: لا يراني إنسان ويعيش (خر ٣٣)."},{"h":"حسنًا، لو عملت بهذا التحذير فلن أراك. لكن لأموت يا ربّي وأراك. لأراك يا ربّي قبل أن أموت، فعندما أريد أن أحيا، أريد أن أموت. \"لي اشتهاء أن أنطلق أكون مع المسيح\" (في ١: ٢٣)!"},{"h":"إنّني أشتهي الموت لكي أراك. إنّني لا أريد العيش بعد لكي أحيا بك!"},{"h":"إلهي يسوع... استلم حياتي، فأنت حياتي!"},{"h":"اجذب قلبي، فأنت هو فرحي!"},{"h":"أيها الغذاء الدسم، كن أنت شبعي!..."},{"h":"أيها القائد الإلهي، قوِّني!"},{"h":"أيها النور الحقيقي الذي يضيء عيني، أنر لي!..."},{"h":"أيها اللحن العذب، أطرب كل نفسي!..."},{"h":"أيها الرائحة السمائي، أنعشني بك!..."},{"h":"يا كلمة اللَّه ثبّتني فيك."},{"h":"فرح نفس عبدك... أدخل إلى نفسي أيّها الفرح الحقيقي، حتى تبتهج بك! أدخل إليها أيّها العذوبة الحقيقيّة... أَفِضْ عليها شعاعك أيّها النور الأبدي، حتى تعرفك وتدركك وتحبّك!"},{"h":"فلماذا لا تحبّك، بل هي فاترة من جهتك، لعدم معرفتها إيّاك؟! وعدم معرفتها ناجم عن عجزها عن إدراكك. وعجزها هذا علّته عدم تقبلها نورك، إذ النور أضاء في الظلمة، والظلمة لم تدركه\" (يو ١)."},{"h":"أيها النور الذي يضيء النفس، أيّها الحق البهي، أيّها البهاء الحقيقي الاستضاءة، يا من تضيء لكل إنسانٍ آتٍ إلى العالم. أتيت إلى العالم، والعالم لم يحبّك!..."},{"h":"إلهي... بدّد الظلمة الكثيفة التي تخيّم على نفسي، حتى تراك عند إدراكها إيّاك. وتعرفك عند تقبلّها لك، وتحبّك عند معرفتها لك."},{"h":"إن كل من يعرفك يحبّك! ينسى نفسه! يحبّك أكثر من ذاته! يترك نفسه وينجذب إليك، لينهل لذّته في الاتحاد بك!"},{"h":"سيدي... إن كنت لم أحبّك كما ينبغي، فذلك لأنّني لم أعرفك بعد جيدًا. فقلة معرفتي جعلت حبي لك فاترًا، وفرحي الذي أتمتّع به ضعيفًا!"},{"h":"ويْحى! فبعبوديتي للمغريات الخارجيّة أنشغل عنك أيّها السعادة الكامنة في داخلي، وأُحرَم منك، وأذهب لكي أرتبط برباطات دنسة مع أباطيل هذا العالم!"},{"h":"هوذا في بؤسي، القلب الذي لك وحدك أن تمتلكه بكل عواطفه وأحاسيسه وتضحياته، قد وهبته أنا للأمور الباطلة، فصرتُ باطلاً بحبّي للباطل! لهذا لم تعد بعد أنت فرحي، بل تركتك واندفعت أجري وراء محبّة العالم الخارجي! مع أنّك لا ترتاح إلاّ في أعماق نفسي!"},{"h":"إنّني أريد التلذّذ بأعمال الجسد، وأنت تود الابتهاج بروحي!"},{"h":"إنّني أملأ قلبي بأعمال الجسد، وأشغل بها ذهني، وأجعلها محور حديثي، أمّا أنت يا إلهي فتحيا في النفس غير المحسوسة، الخالدة!"},{"h":"أنت تملك في السماء، وأنا أزحف على الأرض!"},{"h":"أنت تعشق الأعالي، وأنا أطلب السفليّات!"},{"h":"أنت تشغلك السماويّات، وأنا غارق في الأرضيّات!"},{"h":"ترى، متى تتقابل مثل هذه الميول المتعارضة؟!"}]},{"t":"صلوات للشيخ الروحاني (القدّيس يوحنا سابا)","b":[{"h":"ما أشهاك وما أشهى حبّك أيها الطفل (يسوع).","s":1},{"h":"شهوتك تسبي النفوس."},{"h":"خرجت نفسي وراءك، إذ فيك تشخص داخلها، ولها يشرق جمالك."},{"h":"أنت جميل."},{"h":"أنت محبوب مثل أبيك."},{"h":"أنت حلو لذيذ، مذاقك لا يعرفه إلا من ذاقك فقط."},{"h":"استنشقت رائحتك الطيّبة، وقلبي تلذّذ في، وليس من يقدر أن يفسر."},{"h":"احترق القلم من حدة نارك يا يسوع. ووقف يميني عن الكتابة. استضاءت عيناي بشعاع جمالك. وذهبت من قدّامي الأرض وكل ما عليها.","s":1},{"h":"دُهش ذهني بالعجب الذي فيك."},{"h":"أشتعل اللهب بعظامي."},{"h":"وانشقّت الينابيع لتسقي جميع لحمي لئلاّ يحترق..."},{"h":"ليس من يقدر أن يخبر بمحبّتك كما هي يا أبانا الصالح، أولئك الذين أشرقْت فيهم وهم لا يعرفون!","s":1},{"h":"ليس لنا يا ربّي أن نتكلّم من الذي لنا عن الذي لك، لكن أنت تتكلّم فينا عنك، وعن كل ما هو لك، كما يحسن لك...","s":1},{"h":"أشرق فيهم يا رب نور معرفتك، لينظر ويعلم أولئك الذين هم في حضنك إنّهم مستورون."},{"h":"أرني (يا الله) بلد الحب لأتكلّم عنه كما يستطيع ضعفي!","s":1},{"h":"أسكب فيّ يا رب نعمتك برحمتك لأتكلّم عنها!"},{"h":"ألهب قلوب محبّيك، فيخرجوا في طلبها!"},{"h":"طوبى للحامل في قلبه ذكرك في كل وقت، لأن نفسه تسكر دائمًا بحلاوتك!...","s":1},{"h":"طوبى لذاك الذي يطلبك في داخله كل ساعة، منه تجري له الحياة ليتنعّم!"},{"h":"طوبى للذي يشخص فيك داخله دائما، فإن قلبه يضيء فينظر الخفايا!..."},{"h":"طوبى لذاك الذي يطلبك في شخصه، فإن قلبه (ملتهب) بنوركِ ويحترق لحمه مع عظامه بحرارة طاهرة!..."},{"h":"طوبى لذاك الذي أفكاره فيك يا سيدي، فإن فيه ينبوع روح أنهار ماء الحياة للذّته وللذين هم عطاش إلى نظرك!..."},{"h":"طوبى للذين احترقت خدودهم بدموع محبّتك! فإن هذه الدموع تلين الأراضي الناطقة التي احترقت بالنار المنافقة، فتعطي ثمار فرح، والذين يأكلونها لا يموتون!..."},{"h":"طوبى للذي خلط نومه بحبك، لأنّه برعدة تهرب من عنده الشياطين النجسة التي تدنس الكسالى!..."},{"h":"طوبى للذي بسط فراشه بعجب أسرارك بلا فتور، فمنه تفوح رائحة الحياة التي تفرح قلب النشطاء المنفعلين بروحك القدّوس!..."},{"h":"طوبى للذي نسي حديث العالم بحديثه معك، لأن منك تكتمل كل حاجاته."},{"h":"أنت أكله وشربه!"},{"h":"أنت هو بيته ومسكن راحته، إليك يدخل في كل وقت ليستتر!"},{"h":"أنت هو شمسه ونهاره، بنورك يرى الخفيات!"},{"h":"أنت هو الآب والده!"},{"h":"أنت أعطيت روح ابنك في قلبه، والروح أعطاه دالة أن يطلب منك كل مالك، قلّما يطلب الابن من أبيه! معك حديثه في كل حين، لأنّه لا يعلم له أبا غيرك!"},{"h":"آه ما أعجب خفاياك يا إلهنا. وما أعظم مـن يـؤمن بهـا. نسـيت ذاتـي بهذيـذ أولئـك القدّيسـين، الذين لست أنا واحدًا منهم.","s":1},{"h":"أجاهد أن أمسك الله القدّوس، فلا يُمسك."},{"h":"أصوره فلا يتصوّر."},{"h":"إذ أنا مملوء فحينئذ أنا فارغ..."},{"h":"وإذ أنا ساكن فيه، يسكن هو فيَّ."},{"h":"وإذا هو مخفي عنّي، أنا مخفي فيه."},{"h":"وإذ أردت أن أطلبه، أبصره داخلي."},{"h":"ومن أي موضع، وإلى أي موضع أذهب به، لا يتركني."},{"h":"وإذ أنصت إليه يتكلّم معي."},{"h":"وإذا التمسته لا يتحرّك..."},{"h":"السبح لك، أنّك مخفي عن الكل، ولمحبّيك تشرق بلا انقطاع!"},{"h":"السبح لك، وعلينا رحمتك إلى الأبد آمين."},{"h":"ربّي وإلهي... لم تقدر يميني أن ترسم أسرارك بالصور، ولكن مثل حكيم أتقدّم لأكتب...","s":1},{"h":"أتقدّم الآن إليك وأتنعّم! نصعد إلى جبلك المقدّس لننظر جمالك الممجّد."},{"h":"نورك مسبوك، كثير الإشراق، عجيب الإحسان، يبهر ناظريه."},{"h":"يلقّبونك \"بحرًا\" و\"ينبوع كل العالم\".عظمتك تحبس كل عمق عميق."},{"h":"يشبّهونك بالنار، لأنّها تعطي دون أن تنقص، تطهّر ولا تتّسخ."},{"h":"أغنية غنّيت ولذَّ لي صوتها...","s":1},{"h":"حبيبي سمعها، واستيقظ من نومه،"},{"h":"وأنصت لها، وطابت له أكثر من كل شيء،"},{"h":"وقفز من نومه، وباليقظة إلى الأبد يقف عندي،"},{"h":"قال ببشاشة: غَنِّ أكثر، أمتعني بألحانك! افتح أبوابك فندخل إلى مخادعك!"},{"h":"أغلقي بابك يا أورشليم ليقف الختن (العريس) ربّك في داخلك، واَلبسي عزّك يا صهيون (يا نفسي) لتظهر رائحة أطيابك.","s":1},{"h":"طوبى لمن في شربه يراك مخلوطًا، يشرب ويبتهج قلبه بمحبّتك.","s":1},{"h":"طوبى لمن دخل إليك، ونظر منظرك العجيب، وتعجب بجمالك البهي الذي ينبع داخله."},{"h":"احتَّد قلبي على القلم، كدت أكسره، لأنّه لا يقدر أن يصور الجمال العجيب الذي أنظره، أنهار مياه الحياة التي تجري من ينبوع الطوبى..."},{"h":"كل عقل كثير الكلام، إن دخل إلى هذا البلد، يلتزم السكوت عن الكلام والحركات لاندهاشه بالأسرار."},{"h":"ههنا يظهر الله جماله لمحبّيه."},{"h":"ههنا تبصر النفس ذاتها والمسيح المشرق فيها، ويبهجها منظره."},{"h":"ههنا الثالوث القدّوس بالسرّ يُرى."},{"h":"السُبح لك، فكما أنّك عجيب، عجيبة هي أيضًا أسرارك. طوبى لمحبّيك الذين بجمالك يضيئون كل ساعة.","s":1},{"h":"قبل أن أخرج من هذا الجسد، أعطني يا رب جمال منظرك للأكل، ورؤيا أسرارك المخفيّة فيك بحضن جوهريّتك للشرب المفرح.","s":1},{"h":"طوبى لمن سكروا بمحبّتك يا إلهي، لأن بسكرهم بك استمتعوا بجمالك. ذُقْ يا أخي، وانظر حلاوة أبينا الصالح ومقدار لذّتها.<br>اجعل هذا في قلبك فتشعر أن الله حي فيك! أنت صورة الله أيّها الإنسان!","s":1},{"h":"صلاة القدِّيس أثناسيوس الرسولي","k":"h"},{"h":"اللهم سيِّدي، أنت غفرت خطيَّتي، وأنت العالِم بكل خفي..."},{"h":"أشرقت على قبيح فعلي وشرِّي، ونظرت إلى سوء أفعالي، ولم تتعجَّل بالعقوبة. لم تفضحني عند سقوطي، أيها الرحوم الطويل الأناة..."},{"h":"نظرت فضيحتي وأمهلتني."},{"h":"أطلت روحك عليَّ، منتظرًا توبتي، وقد استيقظتُ من غفلتي، وبادرت إليك أطلب رحمتك، ثقة منِّي بوعدك أنك تقبل توبة التائب!"},{"h":"أسألك يا سيِّدي أن تنتشلني من صراعي، وتُقيمني من سقوطي. تتجاوز عن ذنبي، وتغفر لي خطيَّتي، وتقبل توبتي، لئلاَّ يفتخر العدو أنه قد طرحني من رتبتي..."},{"h":"يا ربنا وإلهنا يسوع المسيح، أنت قلت في إنجيلك المقدَّس: اسألوا تعطوا، اطلبوا تجدوا، اقرعوا يُفتح لكم. وأنا الخاطي المسكين قد قبلتُ وعدك بإيمان، ووثقتُ في قولك، ووقفت بين يديك اعترف بخطيَّتي. أسألك ألاَّ تخيبني، ولا تقطع رجائي يا رب."},{"h":"أسألك أن ترحم ضعفي، وتغفر لي خطيَّتي، ولا تخزي وجهي بصلاتي ولا تردَّها خائبة..."},{"h":"<b>كما غفرت يا رب للمفلوج خطاياه<\/b>، وأقمته بقوة قدرتك، يحمل سريره بنشاطٍ في حضور جمع عظيم، اغفر لي خطيَّتي، وهب لي صحة النفس والجسد، وهب لي أن أعبدك بالحق كل أيام حياتي من أجل اسمك..."},{"h":"<b>وكما قبلت يا رب طلبة الكنعانيَّة<\/b>، وأخرجت الشيطان من ابنتها التي كانت سقيمة مجهدة، معذَّبة، وقلت لها: \"يا امرأة، عظيم هو إيمانك، ليكن لكِ ما تريدين\". وأعطيتها الشفاء، كذلك أسألك يا سيِّدي أنا الشقي المسكين أن تطرد عنِّي الشيطان الخبيث الذي يعذِّبني بشهوات العالم في كل وقتٍ، وأن تعينني برحمتك، حتى أعمل إرادتك في كل حين."},{"h":"<b>وكما شفيتَ المرأة نازفة الدم<\/b> لاثني عشر عامًا، هب لي يا رب إيمانًا صحيحًا، وأبرئ أوجاعي، وطهِّرني من خطاياي، حتى أعبدك بالبرّ كل أيام حياتي بلا ألم، وأسبِّح اسمك القدُّوس إلى الأبد."},{"h":"<b>وكما رحمت الزانية<\/b> التي نجَّست خليقتك، وأهلكت نفوسًا كثيرة، ثم صارت لها العفَّة... ارحمني يا رب وهب لي دموعًا حارة غزيرة، تجري من عينيَّ طوال عمري، لعلَّها تغسل شيئًا من خطايا نفسي برحمتك."},{"h":"<b>وكما قبلت توبة بطرس<\/b> تلميذك من بعد جحوده أنه لا يعرفك... اقبلني يا رب راجعًا تائبًا كل عمري إليك، واغفر لي كل خطيَّة فعلتها..."},{"h":"<b>وكما قبلت العشَّار<\/b> واعترافه بذنوبه، وصيَّرته نقيًا طاهرًا، أفضل من الفرِّيسي، ورفعته من أجل تواضعه، هب لي يا رب تواضعًا روحيًا، وأن أعترف بذنوبي قدَّامك كل حين."},{"h":"<b>وكما قبلت اللص<\/b> على الصليب لإيمانه واعترافه بك أنكَ الإله الحق، وقال لك: \"اذكرني يا رب متى جئتَ في ملكوتِك\"... وأنا الخاطي المذنب أطرح نفسي قدَّام رحمتك الواسعة التي إلى الأبد\"."},{"h":"<b>وكما فتحت أعين تلاميذك المباركين،<\/b> ففهموا الكتب المقدَّسة، وعرفوا معاني الكلام الإلهي، ورجعوا إلى معرفة لاهوتك العجيب، افتح يا رب عينيَّ عقلي وقلبي حتى أفهم كتبك المقدَّسة ومعانيها، وأعمل إرادتك ووصاياك يا رب."},{"h":"<b>وكما فتحت أعين العميان،<\/b> ووهبت لهم الضوء الجسداني والروحي، هب لي يا رب مثل هذه الموهبة، وافتح عينيّ قلبي حتى أنظر إلى نورك الحقيقي، وأعمل إرادتك ورضاك."},{"h":"أنت يا رب <b>شفيت وطهَّرت الأبرص،<\/b> طهِّرني من جميع برص الخطيَّة الظاهرة والخفيَّة..."},{"h":"<b>وكما قبلت صلاة حزقيا الملك<\/b> الذي كان قد يأس من الحياة، فوهبت له طول العمر على يديّ إشعياء النبي... أقمني من موت الخطيَّة والهلاك الأبدي، وهب لي حياة دائمة في ملكوت السماوات..."},{"h":"<b>وكما قبلت صلوات الأنبياء والأبرار...<\/b> اجعلني أهلاً أن أكون مع أحبََّائك في الفرح الدائم قدَّام وجهك إلى الدهر. آمين."}],"n":["راجع دير السريان: السبع صلوات الأسبوعية، يوم الاثنين."]},{"t":"صلاة للقديس أبيفانيوس","st":"أسقف سلاميس بقبرص","b":[{"h":"إلهنا! <b>بلاد الحكمة أين موقعها؟!<\/b> أين آثار طريقها؟!<br>من يعبر البحر ويشتريها بذهبٍ نقيٍ؟!<br>من يصعد فوق السحاب وينزلها؟!<br>الإنسان الفاني لا يعرف طريقها، إنها منسية من كل البشر!<br>إنها مختفية عن الملائكة!<br>الذين يحصلون عليها ينالون نعمة، والذين يبغضونها يحبون الموت!<br>إنها أبهى من الشمس وكل الكواكب!<br>إنها نور الآب، كائنة معه منذ الأزل!","s":1},{"h":"الحكمة كائنة منذ القدم وهي تجدد الجميع، تدخل في كل زمانٍ إلى نفوس الأبرار!<br>هي أثمن من اللآلئ، وكل كرامةٍ لا تساويها.<br>لها المشورة والقدرة والمعرفة.<br>بها يملك الملوك! بها يكرم العظماء! بها يملك الرؤساء الأرض.<br>الحكمة تحب الذين يحبونها، وتحفظ الذين يحفظونها،<br>الذين يطلبونها يجدون نعمة!<br>تتمشى الحكمة في طريق العدل، وتتحرك في سبيل الحق، لتهب الذين يعرفونها غنى، وتملأ خزائنهم فرحًا.","s":1},{"h":"وهبها الله لأبينا يعقوب، ثم ظهرت علي الأرض ومشت كإنسانٍ.","s":1},{"h":"هوذا قد بنت الحكمة لها بيتًا، وأسست أعمدتها السبعة، ذبحت ذبائحها،"},{"h":"سكبت خمرها، وأعدت مائدتها!"},{"h":"بيتها هو الكنيسة الجامعة الرسولية، وأعمدتها السبعة هي أسرار الله المحيية."},{"h":"أرسلت الحكمة عبيدها ينادون علي الدوام، قائلين:","s":1},{"h":"من كان بسيطًا فليمل إلىّ!"},{"h":"وتقول لناقصي الفهم:"},{"h":"هُلموا كلوا من خبزي، واشربوا من دمى، اتركوا الجهالة عنكم فتحيون."},{"h":"<b>الحكمة هي مخلصنا يسوع المسيح<\/b>، الذي فدانا بذبيحة جسده، واشترانا بسفك دمه،","s":1},{"h":"واختارنا لملكوته الأبدي!"},{"h":"نسألك يا سيدنا أن تعطينا أن نجد فيك وحدك الحكمة، وأن تقبل هذه الذبيحـة مـن أيـدينا، وأن تقبل منا أصوامنا وصلواتنا، لكي بدالة البنين نصرخ إليك يا أبانا السماوي قائلين: أبانا الذي في السموات..."}]},{"t":"صلاة للقديس مارآفرام السرياني","b":[{"h":"لك المجد أيها الطويل الأناة، لك المجد أيها المتعطِّف على البشر...","s":1},{"h":"لك المجد أيها المحسن إلى النفوس والأجساد، لك المجد أيها المشرق شمسه على الأشرار والأخيار، والمرسل مطره على الصدِّيقين والظالمين."},{"h":"لك المجد أيها الفادي كافة الأمم، وكل الطبيعة البشرية مثل إنسانٍ واحدٍ!..."},{"h":"أسجد لك أيها الصالح، أباركك."},{"h":"إليك أتضرَّع أيها القدُّوس، لأنك أنت وحدك سيِّد الكل، بلا خطية، وحدك أسلمت ذاتك للموت من أجلي أنا الخاطي غير المستحق، لكي تحرر نفسي من قيود الخطايا، فماذا أرد لك أيها السيِّد عوض هذا؟..."},{"h":"لك المجد يا من نزلت من السماء لتخلِّص نفوسنا.","s":1},{"h":"لك المجد يا من تجسَّدت في أحشاء البتول..."},{"h":"لقد أحببتنا نحن عبيدك، وتهبنا كل شيء، وتدبِّر أمورنا، وتشفي جراحات نفوسنا بكثرة أنواع","s":1},{"h":"الأدوية، وتتمهَّل علينا إذا ما خالفناك."},{"h":"إنك تشاء أن تخلِّصنا كلنا، وأن نصير ورثة ملكوتك!"},{"h":"تريدنا أن نتوب ونرجع عن خطايانا، فتهبنا عفوك، وتجود علينا برحمتك، وتشفي جراحات العاجز، وتفتح فمه لينطق ويخبر بمجدك..."},{"h":"أنت خلصتنا بكثرة تحننك، وأنرت عيون أذهاننا، ووهبتنا المعرفة، وأذقتنا حلاوة حبك لكي","s":1},{"h":"نطلبك بلا توانٍ. فمن لا يحبك يا سيِّد؟ من لا يسجد لك ويشكر صلاحك؟"},{"h":"الويل لي أنا الجاحد إحساناتك، والمرتكب خطايا لا حصر لها، فإني أخطأت أكثر من رمل","s":1},{"h":"البحر، وانحنيت تحت ثقلها كما تحت أغلال حديدٍ كثيرةٍ، وليس لي دالة أن أتفرَّس وأُبصر"},{"h":"علو السماء."},{"h":"إلى من اَلتجئ إلاَّ إليك يا محب البشر؟ أنت هو المحتمل خطايانا. اللهم ارحمني كعظيم","s":1},{"h":"رحمتك، ومثل كثرة رأفاتك اِمح إثمي..."},{"h":"أسألك يا ربي يسوع المسيح أن تغفر خطاياي، وتهب قلبي إحساسًا بمعرفة رحمتك لي، فيكون في آمانٍ من الخوف من الدينونة والعقاب الأبدي..."},{"h":"أيها الرب، حين أذكر تلك الساعة أخرّ ساجدًا لصلاحك، لكي لا تُسلِّمني للذين يظلمونني، لئلاَّ يفتخر أعدائي على عبدك..."},{"h":"أيها الرب الذي فتَّح أعين العميان، افتح عيني ذهني المظلمتين.","s":1},{"h":"يا من طهَّرت الأبرص بكلمتك، طهر أدناس نفسي، لتصير نعمتك فيَّ كالنار، تحرق الأفكار النجسة..."},{"h":"أنت يا رب هو الصالح وحدك، أنت هو النور الذي يفوق كل نورٍ، والسرور الذي يفوق كل سرورٍ، والراحة التي تسمو فوق كل راحة! أنت هو الحياة الأبدية، والخلاص الدائم إلى الأبد."},{"h":"لك أيها الصالح وحدك أجثو، ساجدًا متضرِّعًا...","s":1},{"h":"اِنهض أعضائي التي حطَّمتها الخطية."},{"h":"أضئ قلبي الذي أظلمته الشهوة الخبيثة."},{"h":"نجِّني من كل عمل خبيث."},{"h":"أشرق فيَّ يا ربي يسوع المسيح محبتك الكاملة."},{"h":"اُكتب اسمي في سفر الحياة، وهب لي آخرة صالحة، لكي ما أرفع راية النصرة على إبليس","s":1},{"h":"المحتال، وأسجد لك بلا خجل أمام عرش ملكك مع كافة الصدِّيقين، فإنه بك يليق المجد"},{"h":"إلى أبد الدهور. آمين."}],"n":["راجع دير السريان: السبع صلوات الأسبوعية، يوم الثلاثاء."]},{"t":"صلاة للقديس ماريعقوب السروجي","st":"إلهي لتحل في عقلي، كما حللت على جبل سيناء!","b":[{"h":"جبل سيناء الصخري الهائل الذي ارتعد أمام عظمتك وقوتك، وحملك مجازًا،","s":1},{"h":"حللت عليه، وهو من صنعك. حٌل في عقلي، لأفهم أسرارك، فهو يتلهف إليك."},{"h":"لا تشعر بك الأرض، فتحتضنك، كما يحتضنك فكري، ولا تستطيع الجبال أن تستقبلك كما تستقبلك أفكاري! فالفكر أوسع من الجبل."},{"h":"الفكر أكثر رحابة من جبل سيناء، فلتحل عليه ليتصاعد منه صوت الشكر. وهو أقدر على تمجيدك وشكرك. اقبل نفسي المتعلقة بسمو جمالك."},{"h":"أردت ان تعطف على شعب لم يفهمك، أعطف عليّ أنا المتوسل إليك...","s":1},{"h":"محبتك الفائقة للبشرية دعتك، فتنازلت إلى مستوى إدراكها. برأفتك وحنانك ظهرت لتخطب ابنة البشر من عشيرة إبراهيم. هي ابنة الأبرار، ونسبها جليل..."},{"h":"لم تأبه أيها القدوس لسيئاتها ودنسها، بل دعوتها إليك... لكي تتقدس بك، وتنتسب إليك ابنة الأبرار."},{"h":"جعلت من موسى خاطبًا، وأرسلته إليها. ليجدد معها العهد فتستقيم..."},{"h":"كٌَلفت موسى ليخطبها، وأرسلته كوسيطٍ ليعقد معها عهدًا."},{"h":"نزل موسى اللاوي، واجترح المعجزات، وأخذها وصعد. وضع بإصبعها الخاتم الذي استلمه عند شجرة العليقة. خطبها لك أيها لعلي القدوس، وأخرجها من مصر، ليحفظها طاهرة لك..."},{"h":"استقبلها جبل حوريب، وقدمًا لها هدايا غير عادية. وسجد لها القفر، عندما دخلته قدم لها قرابينه... عمود هائل من نورٍ لإنارة الطرق أمامها، كان كسراجٍ يرافق العروس!..."},{"h":"أرسلت لها أيها العلي المن، ومن الجو طيور السلوى. قدمت لها الصخرة مياهًا، واهتمت الطبيعة برفاهيتها."},{"h":"أجمعت المخلوقات كافة على مرافقتها، لمشاهدة العرس الكبير التي سيُقام لها."},{"h":"رفيقاتها كَّرمنها، وأحطن بها، وسرن معها. حتى جبل سيناء المكان الموعود!"},{"h":"تركها موسى أمام الجبل، وصعد إليك بمفرده. أصغى لصوتك أيها الإله المحبوب الذي أمره بالنزول ثانية.","s":1},{"h":"أنزل واخبر العروس التي أنقذتها من مصر، وجئت بها. والتي حُملت كمن يُحمل على أجنحة النسور في الهواء. أبلغها بما أقول:"},{"h":"جعلتكِ مكرمة في كل البلاد، وحميتك من السوء، فلنتحابب!"},{"h":"يوجد شرط بيني وبينك: القداسة أساس علاقتنا... كوني قديسة عفيفة طاهرة بدون عيب، نظيفة ونقية، صافية قلبًا وقالبًا، ظاهرًا وباطنًا. نشيطة، معصومة، هادئة رزينة، يقظة، عاقلة وبهية، لا تشوبها شائبة."},{"h":"فإذا أتيتِ إلىٌ هكذا، وبهذه الصفات، فستكونين سيدة الكل، لا يأمركِ أحد. وسأعطيك تاجًا فاخرًا، ومنطقة الملوك. وستكونين مخزن القداسة ومنهل الكهنة. ويكون لكِ وفيك الأنبياء الذي يعلنون الخفايا..."},{"h":"فلا الجبابرة يخيفونكِ، ولا السلاطين يًرهبونك..."},{"h":"بمثل هذا العهد أرسل العريس موسى..."},{"h":"نزلت أيها الابن الوحيد لتنقذ البشرية، أعدتها إلى أبيك نقية، مطهرًا إياها. ألبستها ثياب البرٌ، أنقذتها وطهرتها وخطبتها...","s":1},{"h":"قدٌَس موسى شعبه مدة ثلاثة أيام، أما أنت أيها الرب يسوع فبك دامت القداسة إلى الأبد."},{"h":"دمك الذكي المسفوك وجسدك الطاهر ما زالا يقدساننا إلى نهاية العالم."}],"n":["عن قصيدة: في حلول الرب على جبل سيناء بتصرف."]},{"t":"صلاة للقديس مار اسحق السرياني","b":[{"h":"أيها السيد الرب يسوع المسيح، الذي بكى على صديقه لعازر، وزرف دموع الأسى والحنوّ عليه، اقبل دموع مرارتي، واشفي آلامي من خلال ما تحمَّلته عنِّي من آلام!"},{"h":"لتَلتئم جراحاتي من خلال <b>جراحاتك<\/b>!"},{"h":"نقِّي دمي <b>بدمك<\/b>. واِتحد مع جسدي، فيكتسب الرائحة العطرة بجسدك المحيي."},{"h":"اجعل <b>المر<\/b> الذي قدمه لك الأعداء يُعطي عذوبة لروحي. لتخلِّصها من المرارة التي لحقت بها من الخصم."},{"h":"<b>جسدك<\/b> الذي رُفع على خشبة الصليب، فليحفٍّز عقلي، الذي انحدر إلى أسفل بواسطة الشيَّاطين، لكي يرتفع نحوك طائرًا."},{"h":"<b>رأسك<\/b> التي انحنت إلى أسفل على الصليب فلترفع رأسي التي ضُربت بقسوة من المقاومين."},{"h":"<b>يداك<\/b> كليَّتا القداسة، اللتان سمَّرْهما الأشرار على الصليب، فلترفعاني من هوَّة دماري، وتقرِّباني إليك، كما وعد بذلك فمك الكلِّي القداسة."},{"h":"<b>وجهك<\/b> الذي استقبل اللطم والبُصاق بواسطة الأثمة، فليُشرق على وجهي المظلم بالخطايا."},{"h":"<b>روحك<\/b> التي قدمتها للآب وأنت على الصليب، تقودني إليك حسب نعمتك."},{"h":"ليس عندي يا سيدي أنين القلب ولا توبة أو ندامة، ليس لديَّ دموع التوسُّل!"},{"h":"لقد امتلأ عقلي ظلامًا بالدنيويَّات والماديَّات، وليس عند القدرة للنظر إليك متأمِّلاً."},{"h":"صار قلبي باردًا من كثرة التجارب، عاجزًا عن الامتلاء بحرارة محبتك بدموع."},{"h":"لكن أنت أيها الرب يسوع المسيح كنز الصلاح، امنحني التوبة الكاملة والقلب المتألِّم حنى أخرج من قوقعتي، وأبحث عنك بكل قلبي."},{"h":"فبدونك أنا غريب عن أي صلاح، لذلك امنحني أيها الصالح نعمتك."},{"h":"اجعل الله الآب، الذي أنت في حضنه قبل كل الدهور منذ الأبد، يُجدد فيَّ صورتك."},{"h":"لقد نسيتك، ولكن لا تنساني أنت."},{"h":"لقد هربت بعيدًا عنك، لذلك تعال وابحث عنِّي وقدني إلى مرعاك، واحسبني أحد خرافك في قطيعك الرائع."},{"h":"غذِّيني معهم من عشب أسرارك الإلهية، هؤلاء الذين طبيعتهم هي القلب النقي، ومن خلالهم تشرق وتعلن رؤيتك التي تملأ بالتعزية والبهجة كل من يعمل بجدٍ، ويتحمَّل الصعوبات والآلام المختلفة من أجلك."},{"h":"اجعلنا مستحقِّين لهذه الاستنارة بنعمتك ومحبتك لبني البشر، يا مخلصنا يسوع المسيح، الآن وإلى دهر الدهور، آمين."}],"n":["عن “صلوات القديسين”:ترجمة دكتور جورج نوّار، أبناء البابا كيرلس، بعد مراجعتها وتنقيحها عن:","Nikolaos S. Hatzinikolaou: Voice in the Wilderness, 1988, p. 132-134."]},{"t":"صلاة للقديس أغسطينوس","b":[{"h":"كم كانت نفسي جزعة يا إلهي، وأنا كحملٍٍٍ ضالٍ، حينما بحثتُ عنك بعيدًا بينما كنت أنت في داخلي!"},{"h":"وكلما جذبتني إليك، نفسي تواصل البحث عنك، بدوافع رغباتي، بينما أنت ساكن في قلبي!"},{"h":"أخذتُ في البحث عنك في كل مكان..."},{"h":"في الأحياء وفي الطرقات العامة، من مدينة هذا العالم، ولم اَهتدِ!"},{"h":"ونظرت من حولي، وفي قصورٍ وجهلٍ سألت رفاقي عن كنزٍ مخبَّأ في قلبي!"},{"h":"وأطلقت لجميع حواسي العنان، كرسلٍ أوفياء. لتبحث عنك وتطاردك..."},{"h":"وبقوَّتها لم تستطع أن تلحق بك، وتدركك، وقد تملَّكتها الدهشة، كيف اقتحمتَ يا إلهي قلبي ودخلته!..."},{"h":"ربي، اشرح لعبدك الذي يتوسل إلى رحمتك، عرفه من أين له حياته؟"},{"h":"ألست أنت مصدرها؟"},{"h":"أليس بك وحدك يحيا الإنسان؟"},{"h":"ألست ينبوع الحياة وواهبها؟"},{"h":"أنت خالقي، وأنا جبلتك."},{"h":"يداك تفضَّلتا وصنعتاني وكوَّنتاني."},{"h":"عاونتني على أن أعرفك، وأعرف نفسي.<br>وعندما عرفت نفسي عرفتك أيضًا، لأن معرفتي لك نور لسبيلي.<br>كما أن الشر حِرمان من الخير، فإن الظلمة حِرمان من النور.<br>ربي أشكرك... لقد ملأت قلبي من أنوارك...<br>ألست أنت ملك الملوك ورب الأرباب؟...<br>الذي وحده له عدم الموت، ساكنًا في نور لا يُدنى منه.<br>الذي لم يره أحد من الناس، ولا يقدر أن يراه.<br>له الكرامة والقدرة الأبدية (ا تي ٦: ١٦).<br>ألست الإله العظيم المتجسد الذي ظهر في صورة بشرية غير مدركة؟ الله لم يره أحد قط (يو١)،<br>كيف نعرف ما لم نكن قد رأيناه؟<br>ليس أحد يعرف الابن إلا الآب.<br>ولا أحد يعرف الآب إلا الابن (مت١١).<br>ثالوث في وحدانية تامة. في ذاته الكمال المطلق والمعرفة.<br>قلت لنفسي: يا لي من إنسان شبيه بالعدم قد تجاسر وعرفك!<br>أليست هذه المعرفة إنعامًا منك يا إلهي؟<br>ليس من حمدٍ يوفي نعمك.<br>ولا قدرة تصوِِّر جلالك.<br>عظيم، وعظمتك لا تقارن.<br>لا بداية لك، ولا نهاية.<br>مسبَّح وممجَّد إلى الأبد. آمين."}],"n":["ترجمة بانوب عوض، عن: Soliloques de Sainte Augustine ou L’Entretien de l’Ame Avec Dieu."]},{"t":"صلاة للقديس مار اسحق السرياني","b":[{"h":"أيها الرب يسوع، إلهي،<br>أنت هو الفاحص كل خليقتك.<br>والعارف أهوائي وضعف طبيعتي، وقوة خصمي.<br>أستر عليَّ من شره، فإن قوته عنيفة، وقوتي ضعيفة.<br>احفظني من تشويش الأفكار، وفيض الأهواء، يا أيها الصالح، العارف بضعفي، والحامل متاعب عجزنا!<br>واجعلني أهلاً أن أشترك في هذه الصلاة المقدسة (لليتورجيا)،<br>حتى لا أفسد عذوبتها بأهوائي، فأجد نفسي وقحًا ومتجاسرًا.","s":1},{"h":"أهلني يا رب أن أعرفك وأحبك،<br>لا المعرفة العقلانية، ولا بتشتيت الفكر،<br>إنما أهلني لتلك المعرفة التي بها يمجد العقل طبيعتك برؤيته لك،<br>ويُنزع منه التفكير في الانشغال بالعالم.<br>اَحسبني أهلاً أن أسمو فوق خيالات الفكر...<br>لكي أتطلع إلى قيد رباط الصليب.<br>ويكون لي نصيب في صلب العقل، فيتحرر من أفكاره،<br>ويستقر في الرؤيا الدائمة لك، الفائقة للطبيعة.<br>اَغرس فيَّ نمو حبك، لكي أترك محبة هذا العالم، وأتبع لهيب حبك. أقم فيَّ إدراك تواضعك، الذي به جئت إلى العالم،<br>في مسكنٍ مكَّونٍ من أعضائنا.<br>هذا الذي لبَسته من العذراء القديسة،<br>حتى بالتذكار الدائم لهذا التواضع أقبل بفرح مسكنة طبيعتي.","s":1}],"n":["Nikolaos S. Hatzinikolaou: Voice in the Wilderness, 1988, p. 127-128.","صلاة صباحية ربما كانت للاستعداد للقداس الإلهي.","صلاة مسائية."]},{"t":"صلاة للقديس يوحنا الذهبي الفم للثالوث القدوس","b":[{"h":"المجد لك أيها الرب إلهنا، لك المجد!"},{"h":"المجد الله الواحد الوحيد، في العلا وعلى الأرض، هذا الذي يسمو بلا حدود فوق أي جوهر..."},{"h":"المجد لك أيها الخالق الكلي الحكمة، سيد الكل، المحسن إلينا، واهبنا كل ما نحن عليه وما لدينا."},{"h":"المجد لك يا من تحتملنا، نحن الخطاة غير المستحقين أن نظهر أمام مجدك."},{"h":"المجد لك أيها الثالوث القدوس، العظيم والبسيط في وحدة الطبيعة، الآب والابن والروح القدس."},{"h":"المجد لك يا كلي الصلاح، الكلي القدرة، الفائق في الجوهر، الأب الرحوم والسيد الحنون."},{"h":"أمجد عظمتك بنفسي وجسدي. أنا خليقتك التافهة جدًا، أسبح حكمتك التي لا يمكن اختراقها، وأشكر عنايتك الإلهية غير المدركة، وبفيض أبارك طول أناتك الكلي الصلاح والتي لا يُمكن تصوره."},{"h":"يا الله، الثالوث الكلي القداسة المبارك، خلصني."},{"h":"يا الله لا تتجاهل تسبيحي.استمع طلبتي، ولا تنساني يا الله الكلي القداسة."},{"h":"قدسني بكلمتك وروحك. بكلمتك أصلح كياني، وبروحك قدني."},{"h":"لتحيي كلمتك عقلي الميت، ويحيي روحك الكلي القداسة إرادتي."},{"h":"أيها الرب العظيم في السلطة والقوة، لتغرس في قلبي محبة نواميسك:"},{"h":"لتُخضع حواسي للعقل، ولتهب قوة لكلمتي، ولتنر ذهني بأشعة حقك، ولترُد إرادتي إليك، موضوع شهوتي بحق الوحيد."},{"h":"علٌَم لساني، فينطق كل يوم قائلاً:"},{"h":"أيها الرب يسوع المسيح ابن الله ارحمني."},{"h":"أيها الرب ارحمني بشفاعة العذراء الطوباوية، وخلصني أنا الخاطي."},{"h":"أيها الرب احفظني بملائكتك."},{"h":"أيها الرب، زودني بالشهداء القديسين للحق."},{"h":"أيها الرب، أرسل عليّ رحمتك خلال قديسيك."},{"h":"أيها الرب يا من اشتريتني بدمك الثمين واسمك، ليس لي رحمة سواك."},{"h":"يا روح الله الكلي القداسة تعال واسكن فيّ، وأمح كل دنس خطاياي التي أطال أمدها، وانزع عني الأرواح الشهوانية الشريرة. ولتشرق في قلبي ببريق عطاياك، وأنقذني من متاعب الزمن الحاضر، واجتذبني بكليتي إلى محبة الأبدية."},{"h":"أيها الثالوث الكلي القداسة، الحنون والرحيم، خلصني."},{"h":"أهلني أن أنطق بورع الصلاة الكلية الكمال، التي أتعلمها من الله:"},{"h":"يا أبانا الذي في السماوات..."},{"h":"أيها الرب الإله، إننا نصلي، قائلين:"},{"h":"امنحنا نحن عبيدك أن نفرح بخلاص النفس والجسد غير المنقطع، واجعلنا أهلاً بشفاعة مريم الممجدة والمطٌوبة والدائمة البتولية، أن نهرب من هذا الحزن الحاضر، ونتمتع بالبهجة الأبدية في المسيح يسوع ربنا، هذا الذي معه ومع الروح القدس تبقى وتملك إلى أبد الأبد، آمين."}],"n":["Nikolaos S. Hatzinikolaou: Voice in the Wilderness, 1988, p. 84-86."]},{"t":"صلاة إستير","b":[{"h":"وإن إستير الملكة أيضًا اِلتجأت إلى الرب في خطر الموت الذي اِنقضَّ عليها. فخلعت ثياب مجدها ولبست ثياب الشدة والحزن، وغطَّت رأسها بالرماد والأوساخ، بدل العطور الفاخرة. وذلَّلت جسدها تذليلاً، وجميع المواضع التي كانت تفرح فيها من قبل ملأتها من شعرها الشعث. وكانت تصلي إلى الرب إله إسرائيل وتقول:","i":1},{"h":"\"أيها الرب ملكنا، أنت الأوحد."},{"h":"أغثني أنا الوحيدة،"},{"h":"والتي لا نصير لها سواك."},{"h":"فإني أخاطر بنفسي."},{"h":"لقد سمعت منذ مولدي في سبط أبي، أنك أيها الرب اِتخذت إسرائيل من جميع الأمم، وآبائنا من جميع أجدادهم، ليكونوا لك ميراثًا أبديًا. وأنك صنعت إليهم كل ما قلته."},{"h":"والآن فقد أخطأنا إليك، فأسلمتنا إلى أيدي أعدائنا، لأننا أكرمنا آلهتهم."},{"h":"أنت عادل يا رب. والآن فلم تكفهم مرارة عبوديتنا، بل وضعوا أيديهم في أيدي أوثانهم، لإبطال ما قضى به لسانك، وإبادة ميراثك، وسد أفواه المُسبِّحين لك، وإطفاء مذبحك ومجد بيتك. وفتْحِ أفواه الأمم مدْحًا للأوثان الباطلة، والإعجاب ملككٍ بشري للأبد."},{"h":"لا تُسْلِم يا رب صولجانك إلى الذين لا وجود لهم، ولا يشمتوا بسقوطنا، بل رُدّ عليهم مشورتهم، وأنزل بأولِ من يهُاجمنا عقابًا يكون عبرةً."},{"h":"اُذكر يا رب واَظهر نفسك في وقتِ شدتنا، وهب لي ثقة بالنفس، يا ملك الآلهة، ويا أيها المتسلِّط على كل سلطة."},{"h":"ضع على لساني كلامًا موزونًا بحضرة الأسد (الملك)، وحوِّل قلبه إلى بُغض مُحاربنا ليقضي عليَّ وعلى المتواطئين معه."},{"h":"أنقذنا بيدك، وأغثني أنا الوحيدة التي ليس لها سواك يا رب."},{"h":"إنك تعرف كل شيء، وتعلم بأني أبغضتُ مجد الذين لا شريعة لهم، وبأني أكره مضجع الغلف، وجميع الغرباء."},{"h":"أنت عالم بحاجتي، وبأني أكره شارة عظمتي التي على رأسي أيام ظهوري، وأمقتها مقت منديل الحائض، ولا أحملها في أيام راحتي."},{"h":"لم تأكل أَمَتُك على مائدة هامان، ولم أُحبِّذ مأدبة الملك، وما شربتُ خمر السُّكب."},{"h":"لم تفرح أَمَتُك من يوم تبدّل حالها إلى الآن، إلاَّ بك أيها الرب إله إبراهيم."},{"h":"أيها الإله القادر على كل شيء أصغِ إلى صوت اليائسين، وأنقذنا من أيدي المُسيئين، وأنقذني من خوفي\"."}]},{"t":"صلاة للقديس مار اسحق السرياني","b":[{"h":"أنت القدير وحدك أيها المسيح.<br>مبارك هو ذاك الذي معونته من عندك،<br>والذي له مصاعد في قلبه.<br>في اشتهائنا إليك يا رب حول وجوهنا عن العالم،<br>فنراه كما هو بالحقيقة،<br>فلا نحسب الظل حقيقة.<br>إذ تجددنا يا رب فلتلقي في أذهاننا الغيرة (المقدسة) قبل الموت،<br>حتى نعرف في ساعة رحيلنا دخولنا وخروجنا من العالم.<br>بهذا نكمل العمل الذي دُعينا إليه من البداية في هذه الحياة، وذلك حسب إرادتك،<br>عندئذٍ يمكننا أن نترجى بعقلنا المملوء يقينًا، أن نتقبل الوعود العظيمة الواردة في الأسفار المقدسة،<br>ونتهيأ بحبك للخليقة الجديدة الثانية، وتذكار ما هو محفوظ لنا بالإيمان من أسرار.","s":1},{"h":"أيها المسيح متمم الحق،<br>ليقم حقك في قلوبنا،<br>ولتدعنا نعرف كيف نسلك في طريقك حسب إرادتك.","s":1},{"h":"املأ يا رب قلوبنا بالحياة الأبدية.","s":1},{"h":"اجعلني يا رب أهلاً أن أبغض حياتي من أجل الحياة فيك.","s":1},{"h":"أيها الرب إلهي لتنر ظلمتي.","s":1},{"h":"لتعمل إرادتك فيَّ يا رب.","s":1},{"h":"المجد لنعمتك غير المحدودة يا رب.","s":1},{"h":"هوذا، أمواج نعمتك يا رب جعلتني صامتًا،"},{"h":"ولم يبق فيَّ فكر ما أمام صلاح نعمك."},{"h":"بأية كلمات يمكنني أن أسبحك أيها الملك الصالح، يا من تحب حياتنا؟"},{"h":"المجد لك من أجعل العالمين اللذين خلقتهما لنمونا ومسرتنا،"},{"h":"فتقودنا خلال كل ما خلقته إلى معرفة مجدك"},{"h":"من الآن والى دهر الدهور. آمين."},{"h":"تطويب للقديسة مريم:","k":"h"},{"h":"افرحي! افرحي أيتها السيدة أم الرحمة والحياة والعذوبة ورجائنا،<br>إليكِ نصرخ نحن أبناء حواء في المنفى؛<br>نتطلع إليكِ في تنهدٍ وعويلٍ في وادي الحزن هذا.<br>لذلك فلتحولي عينيك الحنونتين إلينا، يا أيتها المدافعة عنا،<br>وبهذه النظرة أظهري لنا يسوع، الثمرة المباركة لرحمكِ،<br>يا أيتها العذراء مريم العذبة!"}],"n":["Nikolaos S. Hatzinikolaou: Voice in the Wilderness, 1988, p. 129-130."]},{"t":"تسبحة للقديس مار افرآم السرياني","b":[{"h":"مبارك يا من صرت طفلاً وأعدت البشرية إلى الطفولة مرة أخرى!<br>مبارك هو \"الثمرة\" الذي تنازل إلينا نحن المائتين جوعًا!<br>مبارك هو \"الصالح\" الواحد، الذي أشبع أعوازنا، وأمدنا باحتياجاتنا!<br>مبارك هو هذا الذي برحمته تنازل ليفتقد ضعفنا!...","s":1},{"h":"السبح لذلك الذي انتهر البرص فاختفي، ورأته الحمى فولت هاربة!<br>السبح للمتحنن الذي حمل أتعابنا!<br>السبح لمجيئك الذي وهب حياة لبني البشر!","s":1},{"h":"مبارك هو الذي بإرادته جاء إلى أحشاء مريم، وولِد، وأتى إلى حضنها،<br>ونما في القامة.<br>مبارك هذا الذي بتجسده اشترى لطبيعتنا البشرية حياة!<br>مبارك هذا الذي ختم نفوسنا وزينها وخطبها لنفسه عروسًا!<br>مبارك هذا الذي جعل جسدنا (ناسوته) خيمة بطبيعته غير المنظورة!","s":1},{"h":"المجد لذاك العالي الذي مزج عقولنا بملحه (مت ٤٩:٩)، ونفوسنا بخميرته. جسده صار خبزًا ليحي موتنا!<br>السبح للغني الذي دفع عنا ما لم يقترضه (مز ٤:٦٩ ، لو٦:١٦)،<br>وكتب على نفسه صكًا وصار مدينًا!<br>بحمله نيره كسر عنا قيود ذاك الذي أسرنا!<br>المجد للديان الذي دين، وجعل تلاميذه الإثنى عشر يدينون الأسباط،<br>والجهلة يلومون كتبة الأمم!","s":1},{"h":"المجد لذاك الذي لم نقدر أن نقيسه!<br>قلبنا صغيرًا جدًا بالنسبة له، وعقلنا ضعيف للغاية!...<br>المجد لذاك الذي تنازل وسأل (لو٤٦:٢)، كأنه يسمع ويتعلم ما يعرفه،<br>حتى يكشف بأسئلته خزائن نعمه المخّلصة!<br>لنتعبد لذاك الذي بتعاليمه أضاء أذهاننا...<br>لنسبح ذاك الذي طعٌم شجرتنا بثمرته!<br>لنشكر ذاك الذي أرسل الوارث لكي يجذبنا إليه. نعم، ويجعلنا شركاء معه في الميراث! لنشكر ذاك الصالح وحده، مصدر كل الخيرات!","s":1},{"h":"لنتعبد للذي جلس واستراح ومشى في الطريق، إذ هو \"<b>الطريق<\/b>\" مشى في الطريق،<br>وهو \"<b>الباب<\/b>\" الذي به يُدخل السالكون في الملكوت!<br>مبارك هو \"<b>الراعي<\/b>\" الذي صار حملاً لأجل مصالحتنا!<br>مبارك هو \"<b>الغصن<\/b>\" الذي صار كأسًا لخلاصنا!<br>مبارك هو \"<b>العنقود<\/b>\" الذي هو دواء الحياة!<br>مبارك هو \"<b>الفلاح<\/b>\" الذي صار \"<b>قمحا<\/b>\" لكي يُزرع، و\"الحزمة\" لكي تُقطع!<br>مبارك هو \"<b>المهندس<\/b>\" (الأعظم) الذي صار \"<b>برجًا<\/b>\" لأجل إنقاذنا!<br>مبارك هو ذاك الذي هذّب مشاعر تفكيرنا،<br>حتى نغني بقيثارتنا ما لا تستطيع أفواه المخلوقات الطائرة أن تتغنى به بقدرتها!<br>المجد لذاك الذي نظر إلينا كيف أننا قبلنا أن نشابه الوحوش في هياجنا وجشعنا،<br>فنزل إلينا وصار واحدًا منا حتى نصير نحن سمائيين!<br>المجد لذاك الذي لا يحتاج قط إلى تسبيحنا، لكنه شعر بالاحتياج رأفة بنا،<br>وبالعطش حبًا فينا؛ يسألنا لنعطيه، لأنه اشتاق أن يعطينا.<br>مبارك هو \"<b>الطبيب<\/b>\" الذي نزل وبتر بغير ألم؛<br>شفى جراحتنا بداء غير مرير، فقد أظهر ابنه \"دواء\" يشفي الخطاة!<br>مبارك ذاك الذي سكن في الأحشاء،<br>وصنع فيه هيكلاً كاملاً يسكن فيه، وعرشًا يجلس عليه، وحلة يستتر بها، وسيفًا ينتصر به.","s":1}],"n":["مقتطفة عن التسبحة الثانية من تسابيح الميلاد بتصرف."]},{"t":"صلاة للقديس أغسطينوس","b":[{"h":"أيّها النور غير المنظور! أيها البهاء الذي لا يراه بهاء آخر!"},{"h":"أنت هو النور الذي تختفي أمامك كل الأنوار المخلوقة!"},{"h":"أنت البهاء الذي ينطفئ قدّامه كل بهاء خارجي!"},{"h":"أنت هو \"النور\" مصدر كل الأنوار، و\"البهاء\" ينبوع كل بهاء!"},{"h":"أنت هو النور والبهاء، أمامك تصير كل الأنوار ظلمات، وكل ضياء بالنسبة لك ليس إلاَّ ظلامًا!"},{"h":"أنت هو البهاء الذي بك تصير الظلمة نورًا، وبك يتلألأ الظلام لمعانًا!"},{"h":"أنت هو النور الأسمى، لا تحجبك سحابة ما، ولا يعوقك بخار، يعجز الليل عن أن يسدل بظلامه عليك، لا يعوقك حاجز ولا تُغرٍقك ظلال!"},{"h":"أخيرا، أنت النور الذي ينير الخليقة الداخليّة على الدوام، ابْتَلِعْني في هوّة جلالك، حتى أعاين كل أعماقك، بقوّة بهاء لاهوتك ذاته، وعمل البهاء المنعكس عليَّ منك!"},{"h":"لا تتركني قط، لئلاَّ يتزايد جهلي وتكثر شروري، فبدونك أصير فارغًا وبائسًا!"},{"h":"بدونك لا يكون لأحد صلاح، إذ أنت هو الحق والصلاح الحقيقي وحده!"},{"h":"هذا ما أَعترف به؛ وهذا هو ما أعرفه، يا الله إلهي، أنَّه حيثما وُجٍدْتُ بدونك لا يكون لي غير الشقاء - في الداخل كما في الخارج - لأن كل غني غير إلهي إنّما هو بالنسبة لي فقر مدقع!"},{"h":"إلهي...أنت نوري. افتح عَيني فتعاينا بهاءك الإلهي، لأستطيع أن أسير في طريقي بغير تعثر في فخاخ العدو!"},{"h":"حقًا، لا يمكنني أن أتجنب فخاخه ما لم أرها! وكيف أقدر أن أراها إن لم أستَنِرْ بنورك؟"},{"h":"ففي وسط الظلمة يُخفي (أب كل ظلمة) هذه الفخاخ حتى يصطاد كل من يعيش في الظلمة. هذا العدو الذي يودّ أن يكون أبناؤه محرومين من نورك ومن سلامك الكامل."},{"h":"فإن كان أحد يمشي في النهار لا يعثر، لأنَّه ينظر نور هذا العالم، ولكن إن كان أحد يمشي في الليل يعثر لأن النور ليس فيه (يو١١)."},{"h":"وما هو النور إلاَّ أنت يا إلهي! أنت هو النور لأولاد النور! إن نهارك لا يعرف الغروب! نهارك يضيء لأولادك حتى لا يتعثّروا!"},{"h":"أما الذين هم خارج عنك، فإنَّهم يسلكون في الظلام ويعيشون فيه!"},{"h":"إذن فَلْنَلْتصق بك يا من أنت هو نور العالم!"},{"h":"ما حاجتنا أن نجرِّب كل يوم الابتعاد عنك؟ لأن كل من يبتعد عنك أيّها النور الحقيقي يتوغّل في ظلام الخطيّة، وإذ تحيط به الظلمة لا يقدر أن يميِّز الفخاخ المنصوبة له على طول الطريق!"},{"h":"ليتنا لا نبتعد عنك كي لا نسقط في حبائل العدو المميتة. ولكن ما هو أَمرُّ وأقسى: أن نسقط في الفخاخ ولا ندري. نحسب أنفسنا إنّنا واقفون فلا نبذل جهدًا لكي نقف."},{"h":"ربِّي وإلهي... يا نور نفسي... لا تتوقّف قط عن إنارة خطواتي حتى إذا ما اكتشفت الخطر اَبتعد عنه فلا أسقط، ولا يعيّرني عدوي (الشيطان)، هذا الذي يبذل كل جهده أن يُميتني. لكن فَلْيتبدَّد العدو أمام وجهك، كما يذوب الشمع قدّام النار!"},{"h":"إنَّني أتكلّم عن ذلك السارق الذي أراد أولاً وأخيرًا أن يغتصب مجدك، وإذ هو مملوء بالغرور أَلقى بنفسه في الهاوية التي حفرها لنفسه!"},{"h":"أنت طردته من الجبل المقدّس، وأَقصيْتَه عن عرشك، ونزعته من وسط نجومك التي هي أكثر بهاءً في السماء!"},{"h":"والآن ربِّي وحياتي، إنَّه منذ سقوطه العظيم لا ينشغل إلاَّ كيف يطارد أولادك!"},{"h":"الكراهيّة التي يكنَّها الشيطان لك أيّها الملك العظيم، تجعله يعمل على إفساد خليقتك التي جبلتها على صورتك!"},{"h":"أيهــا الــرب قــوَّتي، اطــرده مــن أمــام أعيننــا نحــن خرافــك، وأضــئ لنــا جيــدًا بنــورك حتــى نتجنب فخاخه الخادعة ونأتي إليك مبتهجين!"}],"n":["عن كتاب: الله فردوس نفسي."]},{"t":"صلاة للقدِّيس أمبروسيوس","b":[{"h":"لتهب لي يا رب أن تأتي إلى قبري، فتسكب الدموع عليّ، حيث جفت عيناي ولم تعودا قادرتين على سكب دموعٍ كهذه من أجل معاصي."},{"h":"إن بكيت يا رب عليّ (كما على لعازر) فسأُنقذ..."},{"h":"أنت تدعوني من قبر جسدي هذا، قائلاً: \"هلم خارجًا\"، حتى لا يعود تفكيري ينحصر في حدود جسدي هذا الضيق، بل يخرج نحوك، ويحيا في النور، فلا أعود أفكر في أعمال الظلمة بل في أعمال النور..."},{"h":"نادِ يا رب خادمك، رغم ربطه بسلسلة الخطايا، وتقييد قدميه ويديه، فإنه الآن مدفون في قبر الأفكار والأعمال الميتة."},{"h":"لكن عندما تدعوني فسأقوم حرًا، وأصير أحد الجالسين في وليمتك وتفوح في بيتك رائحة طيب ذكية."},{"h":"إن كنت قد وهبت لأحد أن يخلص، فانك تحافظ عليه أيضًا، فيقال عني:"},{"h":"\"أنظر! إنه لم يحضر من وسط الكنيسة، ولا تأدب منذ طفولته، بل كان هاربًا من الحكم، فجُذب من بين أباطيل العالم، ودخل في صفوف المرتلين، بدلاً من أن يكون بين المولولين، وقد ثابر في كهنوته لا بقوته الخاصة، بل بنعمة المسيح، وصار جالسًا بين المدعوين في الوليمة السمائية\"."},{"h":"احفظ أيها الرب عملك، واحرس عطاياك التي وهبتها حتى لذاك الذي هرب منها."},{"h":"فإنني أعلم إنني ما كنت مستحقًا أن أدعى أسقفًا، لأنني انشغلت بهذا العالم، لكن"},{"h":"نعمتك جعلتني على ما أنا عليه."},{"h":"وفي الحقيقة إنني أصغر جميع الأساقفة، وأقلهم استحقاقًا."},{"h":"ومع ذلك فقد تعهدت ببعض الأعمال الخاصة بكنيستك المقدسة، وسهرت على هذه"},{"h":"الثمرة، وإذ اخترتني للكهنوت وأنا مفقود، لا تسمح بعد أن أكون مفقودًا وأنا كاهن..."},{"h":"يا رب، هب لي أن تكون سقطات كل إنسان أمامي، حتى أحتملها معه، ولا أنتهره في كبرياء، بل أحزن وأبكي."},{"h":"ففي بكائي من أجل الآخرين أبكي على نفسي قائلاً: \"<b>هي (ثامار) أبر مني\"<\/b> (تك ٣٨: ٢٦)."}],"n":["Concerning Repentance, Book 2."]},{"t":"صلاة للقديس أغسطينوس","b":[{"h":"آه! إنَّني لن أشبع إلاَّ عندما يتجلّى مجدك قدّامي!"},{"h":"نعم يا إلهي. فأنت وحدك القادر أن تعيد لي حياتي السعيدة."},{"h":"لك اَعترف ببؤسي، وذلك عند رحيل اليوم الذي كنت فيه غارقًا بين أباطيل العالم المتعدّدة، محرومًا منك أنت موضوع حبّي الوحيد. ذلك اليوم الذي فيه كانت أشواقي الجسديَّة مشتّتة في المباهج الخادعة."},{"h":"وما أكثر هذه المباهج تلك التي تحمل في بهجتها أتعابًا لا حصر لها؟! هذه المباهج وعدتني بأمور كثيرة، ومع ذلك فهي لم تجلب عليَّ سوى الفقر. انتقلت من واحدة إلى أخرى لعل إحداها تقدر أن تشبع نفسي، لكنّها عجزت، إذ لم تكن نفسي تحيا بعد إلاَّ فيك!"},{"h":"حقًا، إن فيك الجمال، يا من وحدك سرمدي، وسام، وكامل على الدوام!"},{"h":"من يقتفي آثارك لن يضل قط!"},{"h":"من يصلِّ إليك لا يلحقه يأس!"},{"h":"من يمتلكك تشبع كل رغباته!"},{"h":"لكن يا لبشاعة بؤسي! ويحي يا إلهي، فإن قلبي يميل إلى الهروب منك؛ الهروب منك أنت أيّها الغني الحقيقي والفرح الحقيقي، لكي يتبع العالم الذي ليس فيه إلاَّ الحزن والألم."},{"h":"إلهي، إني أحبّك وشوقي هو أن تزداد محبّتي لك على الدوام."},{"h":"بالحقيقة أنت أفضل من اللبن وأحلـى مـن الشـهد،، وأكثـر ضـياء مـن كـل نـور. الـذهب والفضة والأحجار الكريمة لا تقارن بك في داخل قلبي."},{"h":"كل مسرّات العالم لا تَظهر لـي إلاَّ كرائحـة كريهـة وبـلا طعـم... إذ قـد تـذوّقت عـذوبتك مرّة، ورأيت جمال بيتك."},{"h":"أيها النار الإلهي، يا من لهيبك لا ينقطع بل هو دائم الحرارة."},{"h":"أيها الحب الدائم الحرارة، يا من لا تفتر قط."},{"h":"أيها الحب الإلهي احتضني."},{"h":"امتلكني بكليّتي فاَلتصق بك تمامًا..."},{"h":"ليتني أحبّك يا إلهي لأنّك أحببتني أولاً."},{"h":"إن وُجد فيَّ شيء صالح، إنّما مصدره أنت، فالخير الذي هو فيَّ هو خيرك أنت أيّها الصالح، منكَ قد تقبَّلتُهُ!"},{"h":"من يُعينني على الوقوف إلاَّ أنت يا إلهي؟!"},{"h":"وما الذي يُسْقِطُني غير اتّكالي على ذاتي؟!"},{"h":"إنَّني سأبقى غارقًا في الطين ما لم تجتذبني!"},{"h":"وأبقى أعمى ما لم تفتح عينيّ!"},{"h":"وأبقى ساقطًا لا أقوم قط ما لم تُعينني يداك! إنَّني أهلك تمامُا ما لم تحرسني عنايتك!"}],"n":["عن كتاب: الله فردوس نفسي."]},{"t":"صلاة للقديس أغسطينوس","b":[{"h":"كم أنا بائس؟!"},{"h":"إلهي... متى تفارقني هذه الطبيعة الفاسدة، وتعمل قوّتك الكاملة في؟!"},{"h":"إلهي... لذيذة هي الوحدة والسكون والحق والنقاوة، هذه كلّها التي هي لك! أمّا أنا فألهو بالضوضاء والصخب والباطل والرذيلة!"},{"h":"أعود فماذا أقول بعد؟! أنت هو الخير الحقيقي، رحوم، قدُّوس، عادل... أمّا أنا فشرّير، محب لذاتي، خاطئ، ظالم!..."},{"h":"أنت النور، أمّا أنا فظلمة!"},{"h":"أنت الحياة، أمّا أنا فموت!"},{"h":"أنت الطبيب، أمّا أنا فمريض!"},{"h":"أنت الفرح، أمّا أنا فحزن!"},{"h":"أنت الحق الصادق، أمّا أنا فبطلان حقيقي، مثلي مثل أي إنسان على الأرض!"},{"h":"بأية لغة تريدني أن أحدّثك يا خالقي؟! أتوسّل إليك أن تتفضّل فتُصغي إليّ. إنَّني من صنع يديك، وهلاكي أمر مخيف!"},{"h":"إنّي جُبلتك، وها أنا أموت! إنّي من صُنْع يديك، وها أنا اَنحدر نحو العدم!"},{"h":"إن كان لي وجود، فأنت مُوجدي، \"يداك صنعتاني وأنشأتاني\" (مز ١١٩: ٧٣). يداك اللتان سُمِّرتا على الصليب، فَلْيُعطياني السلام؛ لأنَّه هل تحتقر عمل يديك؟!"},{"h":"أه: أتطلّع إلى جراحاتك العميقة، فقد نقشتَ اسمي في يديك!ِ اقرأْ اسمي وخلّصني!"},{"h":"إن نفسي التي تتأوه قدّامك، هي من عمل يديك. اخلق منّي خليقة جديدة؛ فهذا هو عملك. لذا فهي لا تكف عن الصراخ إليك قائلة: \"يا أيّها الحياة، أَحْيني من جديد!\""},{"h":"أنَّها من جبلة يديك، تلتف حولك متوسّلة إليك أن ترد إليها جمالها الأول!"},{"h":"اغفر لي يا إلهي، ما دمتَ قد سمحتَ لي بالحديث معك. لأنَّه من هو الإنسان حتى يتكلّم مع الرب خالقه؟!"},{"h":"نعم. سامحني! سامح تجاسري! سامح عبدك الذي تجاسر ليرفع صوته أمام سيده!"},{"h":"إن الضرورة لا تعرف قانونًا! فالألم يدفعني إلى الحديث معك! والكارثة التيَ حَلَّت بي تجعلني اَستدعي الطبيب لأنّي مريض! إنَّني أطلب النور لأنّي أعمى! أبحث عن الحياة لأنّي ميّت! ومن هو هذا الطبيب والنور والحياة إلاَّ أنت؟!"},{"h":"يا يسوع الناصري ارحمني!"},{"h":"يا ابن داود ارحمني!"},{"h":"يا مصدر الرحمة أصغ إلى صرخات المريض!"},{"h":"أيها النور العابر في الطريق، أوقف الأعمى! اَمْسِك بيده، حتى يقترب إليك! بنورك يارب اجعله يعاين النور، وبك يحيا!"},{"h":"أتوسّل إليك أن تأمر الميّت حتى يخرج من القبر!"},{"h":"آه! يا إلهي! إنَّني ساَستغيث بك قبلما أهلك، أو على الأقل اَستغيث لئلاّ أهلك، حتى اَستحق السُكني فيك!"},{"h":"إنّك تتألّم عندما أُحدِّثك عن بؤسي، ومن غير خجل اَعترف لك إنَّني عدم!"},{"h":"أسرع واََعِّني، أنت قوّتي وعوني وصلاحي وحصني!"},{"h":"أسرع أيّها النور، الذي بدونه لا أقدر أن أرى!"},{"h":"عَضِّدْني أيّها المجد الأبدي، يا فرحي، اِكْشِفْ لي ذاتك يا إلهي حتى أحيا!"},{"h":"فمن يقدر أن يميّز طرق مكره المختلفة؟!"},{"h":"من يقدر أن يُحصِى أنيابه المرعبة؟!"},{"h":"سهامه يخْفيها في جعبته، وحيَله يخبئها إلى اللحظة المناسبة للسقوط!"},{"h":"إلهي... أنت رجائي... بدون نورك - الذي به نرى كل شيء - يصعب علينا أن نكتشف مناورات الشيطان وحيله."}],"n":["عن كتاب: الله فردوس نفسي."]},{"t":"صلاة للقديس أغسطينوس","b":[{"h":"إلهي... أنت تعلم كل هذه الأمور أكثر مني!"},{"h":"أنت تعرف إلى أي درجة من السُعر والعناد قد بلغ إليها هذا المطارد لنفوسنا!"},{"h":"أنّك لست بمحتاج إلى من يُعرِفْك هذا، لأنَّه ليس شيء مخفيًا عنك. لكن استمع إلى شكواي أيّها الديان إلى الأبد. فإنِّي أقدم شكواي ضد عدوي عند قدمي عظمتك. اَدِنْهُ يا الله وأنقِذْ أولادك، فإنّك أنت هو القوّة!"},{"h":"إنَّه عدو ماكر ومخادع، لا يمكننا - بدون نورك - أن نُدرك طرقه الملتوية ونعرف أشكال وجهه المتعددة. فتارة نراه ههنا، وأخرى هناك!"},{"h":"تارة يظهر كحََمََل وأخرى كذئب!"},{"h":"تارة يظهر كنور، وأخرى كظلام!"},{"h":"أنَّه يعرف كيف يغيِّر شكله ويُشكِّل خططه حسب ظروف الإنسان وأوقاته، فلكي يخدع المتعبين يحزن معهم!"},{"h":"ولكي يجذب القلوب المبتهجة يلوِّث أجواء أفراحهم!"},{"h":"ولكي يقتل الحارِّين بالروح يظهر لهم في شكل ملاك نور!"},{"h":"ولكي ينزع أسلحة الأقوياء روحيًا يظهر في شكل حَمَل!"},{"h":"ولكي يفترس ذوي الحياء يتحوّل إلى ذئب!"},{"h":"وفي كل خداعاته، يُخيف البعض بمخاوف ليليّة، والآخرين بسهام تطير في النهار. هؤلاء ينزلق بهم إلى الشر في الظلمة، والآخرين يحاربهم علانيّة في وقت الظهيرة (مز٩١)!<br>فمن يقدر أن يميّز طرق مكره المختلفة؟!<br>من يقدر أن يُحصِى أنيابه المرعبة؟!<br>سهامه يخْفيها في جعبته، وحيَله يخبئها إلى اللحظة المناسبة للسقوط!<br>إلهي... أنت رجائي... بدون نورك - الذي به نرى كل شـيء - يصـعب علينـا أن نكتشـف مناورات الشيطان وحيله."}],"n":["عن كتاب: الله فردوس نفسي."]},{"t":"صلاة للقديس أغسطينوس","b":[{"h":"إلهي... ترى أين أجد لسانًا يقدر أن يعبّر عن المجد اللائق بك من أجل نعمتك المجّانيّة؟!"},{"h":"خلقتني إذ لم أكن؛ وأوجدتني بإرادتك؛ ومن قبل أن أوجد، كان لك المجد اللائق بعظمتك."},{"h":"إلهي... أنت بذاتك هو المجد الحقيقي، فليس لي إذن أن أدعو خليقتك لتخبر بعظائمك."},{"h":"القلب يصغر عن أن يحوي عظائمك، والنطق يعجز عن أن يحدّها، والسمع لا يقدر أن يدركها.."},{"h":"هذه كلّها تفنى، أمّا عظائمك فباقية إلى الأبد..."},{"h":"الفكر له بدايته ونهايته، والصوت لا يلبث أن يتبدّد صداه، تسمعه الأذن ثم لا يلبث أن ينتهي، أمّا عظمتك فباقية إلى الأبد."},{"h":"تُرى من يقدر أن يسبِّحك ويمجّدك كما يليق بعظمتك؟! لذلك أعود فأكرّر أن مجدك دائم لا يتغيّر."},{"h":"أيها المجد الأبدي، يا الله إلهي، ينبوع كل مجد راسخ، بدونك أعجز عن أن أمجّدك، لأن خارجًا عنك ليس إلاَّ المجد الباطل."},{"h":"إذن، أَسرِعْ إليّ فأمجّدك!"},{"h":"حقيقة، من أنا حتى أرفع اسمك؟! أنا لست إلاَّ ترابً ورمادًا، كلبًا ميّتا ونتنًا، دودة حقيرة، جثّة هامدة قابلة للفساد..."},{"h":"نعم، من أنا حتى أمجّدك، أيّها السيّد الفائق، الملك الأبدي، الله، الذي نسمة فمه أفضل آلاف المرّات من الكائنات الأرضيّة."},{"h":"فهل للظلمة أن تمجّد النور، أم الموت يُسبِّح الحياة؟!..."},{"h":"يا الله إلهي، تُمجَّد أنت بحسب قدرتك ولانهائيّة حكمتك، واتساع حنانك، تُمجَّد في رحمتك الحقيقيّة، وعطفك وكمالك الأبدي، وعظمة لاهوتك."},{"h":"تُمجَّد في جلال قدرتك الفائق، ومحبَّتك المترفّقة التي دفعتك لخلقتنا يا إلهي، يا حياة قلبي."},{"h":"عيناك يا الله منجذبتان نحو خطوات البشر."},{"h":"إذ أنت مهتم بكل خليقتك، لا تحرم احدًا من جُبلة يديْك عن فيض حبّك!"},{"h":"أنت بنفسك تهتم بخطواتي وطرقي ليلاً ونهارًا، تسهر على رعايتي، وتلاحظ كل سبلي، لا تكف عن الاهتمام بي، حتى ليمكنني أن أقول: أنّك تنسى السماء والأرض وما فيهما، مُركّزًِا اهتمامك عليّ، فتبدو كمن لا يهتم بخليقة سواي!"},{"h":"أنت تحتضن وجودي برعايتك إيّاي رعاية كاملة دفعة واحدة، وتحتضنّي على الدوام، كأنّك لا تتطلّع إلى آخر سواي! تسهر عليَّ، وكأنّك قد نسيت الخليقة كلها!"},{"h":"تهبني عطاياك، وكأنَّني وحدي موضوع حبك!"},{"h":"بصلاح حلولك الدائم في كل مكان، تسرع إليّ بمعونتك على الدوام، متى وجدّتني متأهّلاً لقبول عونك."},{"h":"إلهي... حيثما أكون أجدك أمامي، لأنّك حال في كل مكان. وبنعمة حلولك هذا أتقابل معك أينما أكون حتى لا أهلك، فبدونك ليس لي وجود."},{"h":"إنَّني أعترف لك أن كل أعمالي، أيّا كانت طبيعتها، هي مكشوفة قدّامك، تتطلّع إليها أكثر منّي، وتعرف فاعلها."},{"h":"إنَّه لا يوجد قط شيء أنت لا تعرفه... أفكاري ومقاصدي وأفراحي وأعمالي، ليس شيء من هذا غير مطروح أمام اهتمامك الأبدي."},{"h":"إلهي... أنت تعرف أفكاري في أعماق غموضها."},{"h":"إلهي... أنت لا تجهل جانبًا ما من جوانب روحي."}],"n":["عن كتاب: الله فردوس نفسي."]},{"t":"صلاة للقديس أغسطينوس","st":"صلاة إلى ربنا يسوع المسيح","b":[{"h":"ربي يسوع المسيح<br>ابن الله الحيّ (مت ١٦: ١٦)<br>سُمرت يداك على عود الصليب<br>وتجرعت كأس الآلام (مر ١٠: ٣٨)<br>من أجل خلاص جميع البشر","s":1},{"h":"اجعلني اليوم مستحقًا لتقبُل وصاياك<br>انظر إليَّ أنا المسكين آتيا إليك إيها الغني.<br>أنظر إليَّ أنا الحقير آتيا إليك أيها الرحيم.<br>لا تجعلني أرحل فارغًا وبائسًا.<br>أني جائعًا إليك اسعى ملتمسًا إياك<br>أُريد أن أحيا معك<br>لا تتركني أخرج بدون أن تشبعني (فلتشبعني).<br>أُريد أن أحيا بقربك<br>انني آأن (أنين) قبل أن آكل if I groan before I eat<br>then give me to eat after the sighs ولكن فلتعطني طعامًا بعد أنيني","s":1},{"h":"يا ربي يسوع يا فائق العذوبة<br>اني أعترف لك وخطيتي أمامي<br>فأني بالأثم والخطايا حُبل بيّ وولدت (مز ٥١/٥٠: ٥)<br>وبالرغم من أنك غسلتني وطهرتني من الخطايا<br>إلاَّ أنني قد دنست نفسي ثانية بخطايا أعظم<br>قد ولدت بآثام لا أراده ليّ فيها<br>وبعدئذ طرحت نفسي بأرادتي في الخطايا<br>ولكن يا ربي فلتذكرني برحمتك<br>إجعلني اتغرب عن بيت أبي (تك ٢٠: ١٣)<br>ولتحل عني قيد الخطايا<br>ولتلهمني أن أتبعك مع ذرية الذين يلتمسون وجهك (مز ٢٤/٢٣: ٦)<br>الذين يسيرون في طريقك المستقيم (أمثال)<br>الذين يعيشون بين زنابق الطهارة (أم ٢: ١٠)<br>والذين يجلسون معك في وسط مآدبة الفقراء<br>أنني اشكرك من أجل كل هذه البركات<br>ولأكن ثابتًا في إيماني<br>لقد فعلت الكثير من الآثام والشرور (حز ٢٢: ٩)<br>وبينما كان من المفروض أن أُصحح أخطائي<br>إلاّ أنني أضفت إليها المزيد من الأخطاء<br>وبأفعالي الشريرة هذه قد أهنتك (اخزيتك)<br>ودنست نفسي التي هي مخلوقة على صورتك ومثالك.<br>بالغطرسة والغرور والتفاهات وغيرها من الشهوات<br>نفسي تعيسة جدًا وقلقة وحزينة ممزقة وضائعة<br>آه يا ربي أنظر إليَّ<br>إن آثامي قد غطت رأسي – وحملي ثقيل – تضغط بشدة عليَّ (مز ٣٨/٣٧: ٤)<br>ولكنك أنت يا الله يا من صفاتك الغيرة الرحمة والشفقة<br>لا تمد عليّ سلطان يمينك (جبروتك يمينك)<br>إن قلبي القاسي سوف يغرقني في لجة الهاوية تعيسًا<br>أصغي يا رب يا إلهي وأنظر (مز ٥٥/٥٤: ١)<br>فإنك قدوس (مز ٥٥/٥٤: ١)<br>انظر فإن أعدائي قد قاموا على قائلين:<br>إن الله قد تخلى عنه (تركه) (مز ٧١/٧٠: ١١)<br>فطاردوه واقبضوا عليه لأنه لا منقذ له<br>وأنت يا الله... فإلى متى؟ (مز ٦: ٣)<br>عُد ونج نفسي – وأنقذني من أجل رحمتك<br>ارحم ابنك الذي أعطيته ميلادًا<br>لا تنظر إلى شروري<br>لا تغفل عني بصلاحك<br>أين هو الأب الذي لا ينقذ ابنه<br>وأين هو الابن الذي لا يُربيه أبوه بكثير من الرأفة<br>من أجل ذلك أيها الآب والسيد<br>مع كوني خاطئ إلا أنني ابنك<br>انك خلقتني وجددتني<br>after I am naised up first with a slap والآن مع أني خاطئ إلاّ إنك جددتني<br>وهبتني أن اكون ابنًا لك<br>وهل تنسى الأم رضيعها<br>ولكن حتى وإن نسيت إلا أنك يا رب لا تنساني<br>هكذا وعدتنا إيها الآب<br>أنظر إليّ أنني أصرخ إليك ألاَّ سمعتني؟<br>أنظر إليّ أنني أتالم إليك ألاَّ واسيتني.<br>ماذا أقول وماذا أفعل<br>غير الأشياء الرديئة المتكررة<br>ربنا تتخلى عني البركات ويتخلى عني الرب<br>واحسرتاه عليَّ لديّ بركات كثيرة<br>ولكني اتجه برغبتي إلى الشر<br>إلى أين اتجهت وإلى أين وصلت<br>أين أوجد وأين لا أوجد<br>لمن كنت أحيا؟ والآن لماذا اتنهد؟<br>اني التمس الرحمة وها هو هنا الواهب الرحمة<br>انني أموت ويسوع ليس معي<br>أُفضل ألاَّ أوجد أصلاً عن أن أوجد بدون يسوع<br>من الأفضل ألاَّ أحيا أصلاً عن أن أحيا بدون الحياة<br>وأنت يا ربي يسوع<br>أين هي مراحمك العتيدة (مز ٨٩: ٩)<br>إلى متى غضبك عليَّ يا رب... إلى الأبد؟ (مز ٧٩/٧٨: ٥)<br>إني أتضرع إليك أشفق عليَّ... ارحمني<br>لا تحجب وجهك عني (مز ٢٧/٢٦: ٩)<br>يا من جلدوك وبصقوا عليك<br>إنني اعترف ارتكبت المعاصي والخطايا<br>ومستحق الدينونة<br>ندمي ليس كافيًا للتكفير عن خطاياي<br>لكن مراحمك تفوق كل آثامي<br>أتوسل إليك يا كليّ الصلاح<br>لا تحسب (لا تُسجل) عليّ تهوري<br>لا تحاكم عبدك (لا تدخل في المحاكمة مع عبدك) (مز ١٤٣/١٤٢: ٢)<br>ولكن فلترحمني كعظيم رحمتك (مز ٥١/٥٠: ١)<br>أمحو كل آثامي<br>ويحيّ أنا البائس<br>إن يوم الديونة آت<br>وما خفي بضميري سيُستعلن<br>وعنئذ يُسمع هذا الصوت<br>ها هو الإنسان وها هي أعماله (تك ١٩: ٥)<br>ماذا أقول حينئذ؟ آه يا إلهي<br>عندما تكشف السماء خطاياي<br>وتقوم الأرض ضدي<br>ليس لدي ما أقول (أي اجابة)<br>ولكني أحني رأسي خجلاً<br>سوف أقف أمامك مرعوبًا ومرتعبًا<br>ويحيّ أنا البائس... ماذا أقول؟<br>سوف أصرخ إليك آه يا ربي يا إلهي (٣٠/٢٩: ٨)<br>إذا التزمت الصمت سوف أخسر نفسي<br>وإذا تكلمت فإن إلميّ لن يكف<br>وإذا عاودت الكلام فإن المرارة تحزن قلبي<br>نوحي يا نفسي مثل الأرملة<br>إحزني أيتها الشريرة وأذرفي الدموع<br>فإنك سوف تنبذي (تطردين) من عريسك المسيح<br>ولكن أيها الكليّ القدرة<br>لا تطرحني بعيدًا<br>لأنك عنئذ لن تسامحني أبدًا (لن تغفر ليّ أبدًا)<br>ليس فيَّ أي صلاح لكي تحتملني أكثر من ذلك<br>ولكن فلترحمني حتى لا يصيبني اليأس<br>حتى أحيا بالأمل<br>فأني وأن كنت فعلت ما يستحق الدينونة<br>ولكنك برغم ذلك لم تتخل عني<br>فانك دائمًا وابدًا تنقذني<br>إنك يا إلهي لا تشاء موت الخطاه (حز ١٨: ٢٣)<br>ولا تُسر بهلاكهم<br>وأكثر من ذلك فأنك سررت أن تموت<br>حتى تعطي الحياة للأموات<br>وبموتك قهرت الموت<br>مُت ليكون للجميع حياة<br>I implore you, o Lord that I may not die while you live; أتوسل إليك يا رب<br>من يدك من العلى (من فوق)<br>نجني من يد أعدائي (مز ٣١/٣٠: ١٥)<br>لا تدعهم يشمتون بيّ<br>لئلا يقولوا قد ابتلعناه (طفر به) (مز ٣٥/٣٤: ٢٤-٢٥)<br>إن حبك للبشر يا يسوع لا حدود له<br>فإن كنا ونحن أعداء قد تصالحنا مع الله<br>بموت ابنه وفدائنا بدمه (غلا ٣: ١٣)<br>من أجل ذلك فلترحمني بظلال رحمتك<br>إنني أغدو (أهرع) إلى عُرس مجدك<br>ملتمسًا الغفران<br>نبكي ونقرع حتى تتراءف علينا (مز ١٢٣/١٢٢: ٢٠)<br>إذ أنك وهبتنا المغفرة<br>ولم نكن قد سألناك إياها<br>فكم بالأحرى ستُعطينا مغفرة ونحن نصلي لك من أجلها؟<br>ولا ننس (متذكرين) عدلك يا يسوع يا فائق العذوبة<br>للذين يخطأون إليك<br>ولكن أيضًا نتذكر عطفك على خليقتك<br>لا ننس (غير متناسيين) عقابك الإلهي<br>على الذين تحت القصاص<br>وأيضًا متذكرين رحمتك على الإنسان الحقير<br>تهمل (تنس) مغرورًا يتكبر<br>وتنظر إلى متواضع يتضرع إليك<br>من يكون المسيح غير انه الفادي؟<br>لذا فلّتهب لتجدنيّ يا يسوع<br>ولتقل لنفسي خلاصك أنا<br>لأتشدد (اتشجع) يا رب من أجل صلاحك<br>لأنك أنت الذي علمتني أن أطلب... أسأل... أقرع<br>ولذا أتذكر تعليمك<br>فأطلب وأسأل وأقرع<br>يارب كما أنك أمرتني أن أطلب<br>فأنك تأمر أن يُعطى ليّ<br>وأنك نصحتني أن أسأل<br>وتوفر ليّ ما أسأله<br>وعلمتني أن أقرع<br>تفتح للذين يقرعون<br>تعدي الضعيف<br>ترفع الساقط<br>وتُقييم الساقط<br>وتُقيم الميت<br>جعلتني مستحقًا أن أتحكم في مشاعري<br>وأفكاري وأفعالي وأُسيطر عليها<br>لأجل مرضاتك<br>لذا من الآن فصاعدًا أعيش لأخدمك<br>أحيا لك ولأهيئ نفسي لك<br>ربي... أنني أعلم أنك منذ خلقتني<br>فأني أُدين لك بنفسي كليًا<br>ومنذ أن فديتني وتجسدت من أجلي<br>فإني أُدين لك بما هو أكثر من نفس<br>أنك أكبر كثيرًا وأعظم من هذا الذي قدمت نفسك من أجله<br>ليس لدي ما يفوق هذا<br>حتى وإن كنت أملك<br>لا أستطيع أن أُعطيه لك لما أنه عليه<br>لأني بعيدًا عند كثيرًا<br>استلمني وأجذبني قربك<br>حتى أكون لك أكون مثالك بالحب<br>لأنني ابنك بالطبيعة<br>لأن لك الحياة والمُلك إلى الأبد آمين.","s":1}],"n":["ترجمة الدكتورة مهجة عن كتاب: Voices in the Wilderness, p. 111 ff."]},{"t":"صلاة للقدِّيس ماراسحق السرياني","b":[{"h":"اجعلني يا رب مستحقًا أن اُنظر رحمتك في نفسي قبل رحيلي من هذا العالم.<br>لأدرك في تلك الساعة راحتك مع أولئك الذين خرجوا من هذا العالم في رجاءٍ صالحٍ. افتح قلبي يا إلهي بنعمتك،<br>وطهرني من أي تعامل مع الخطية.<br>مهّد طريق التوبة في قلبي يا إلهي وربي، رجائي وفخري، ملجأي القوي،<br>فبك يا رب تستنير عيناي، وأتفهم الحق.<br>اجعلني أهلاً يا رب أن أتذوق الفرح بعطية التوبة."}]}]}</script>
+<script>
+(function () {
+  'use strict';
+  var BOOK = JSON.parse(document.getElementById('book').textContent);
+  var $ = function (id) { return document.getElementById(id); };
+  var flow = $('flow'), pager = $('pager'), stage = $('stage');
+  var KEY = 'saints-prayers:v1';
+  var ar = function (n) { return Number(n).toLocaleString('ar-EG'); };
+
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+  var S = Object.assign({ skin: 'auto', fs: 22, font: 'amiri', sp: 'mid', mg: 'mid', mode: 'paged', dim: 0, wake: false, pos: -1, marks: [] }, load());
+
+  var FONTS = { amiri: ['أميري', '"Amiri", "Noto Naskh Arabic", serif'], naskh: ['نسخ', '"Noto Naskh Arabic", "Amiri", serif'], sch: ['شهرزاد', '"Scheherazade New", "Amiri", serif'], plex: ['حديث', '"IBM Plex Sans Arabic", Tahoma, sans-serif'] };
+  var SPACING = { tight: ['ضيقة', 1.7], mid: ['متوسطة', 1.95], wide: ['واسعة', 2.25] };
+  var MARGINS = { thin: ['ضيقة', 4], mid: ['متوسطة', 18], wide: ['واسعة', 40] };
+  var MODES = { paged: ['صفحات'], scroll: ['تمرير'] };
+  var SKINS = { auto: ['تلقائي', null], paper: ['ورقي', ['#efe4cc', '#3a2e22']], white: ['أبيض', ['#fbfaf6', '#24211d']], night: ['ليلي', ['#1d1a16', '#d8c9ad']], black: ['أسود', ['#000', '#b3a385']] };
+
+  /* ---------- build the book ---------- */
+  var blocks = [];      // {el, sec, len}
+  var secStart = [];    // first block index per section
+  var secEls = [];
+  function strip(h) { return h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(); }
+  (function build() {
+    var html = [];
+    html.push('<div class="cover"><div class="frame"><svg class="cross"><use href="#cross"/></svg><h1>' + BOOK.title + '</h1><div class="by">' + BOOK.author + '</div></div>' +
+      '<div class="hint">اضغط على يسار الصفحة للتقليب للأمام، وعلى يمينها للرجوع.<br>اضغط في المنتصف لإظهار القائمة.</div></div>');
+    var bi = 0;
+    BOOK.sections.forEach(function (s, si) {
+      secStart.push(bi);
+      html.push('<section class="sec" data-s="' + si + '"><div class="head" data-b="' + bi + '"><div class="no">الصلاة ' + ar(si + 1) + ' من ' + ar(BOOK.sections.length) + '</div><h2>' + s.t + '</h2>' +
+        (s.st ? '<div class="st">' + s.st + '</div>' : '') + '<svg class="orn"><use href="#orn"/></svg></div>');
+      blocks.push({ sec: si, len: 0, text: s.t });
+      bi++;
+      s.b.forEach(function (b) {
+        var cls = [b.s ? 'star' : '', b.i ? 'intro' : ''].join(' ').trim();
+        if (b.k === 'h') {
+          html.push('<h3 class="sub" data-b="' + bi + '">' + b.h + '</h3>');
+          blocks.push({ sec: si, len: strip(b.h).length, text: strip(b.h) }); bi++;
+          return;
+        }
+        var lines = b.h.split('<br>');
+        if (lines.length === 1) {
+          html.push('<p data-b="' + bi + '"' + (cls ? ' class="' + cls + '"' : '') + '>' + b.h + '</p>');
+          blocks.push({ sec: si, len: strip(b.h).length, text: strip(b.h) }); bi++;
+          return;
+        }
+        // a stanza: every line is its own anchor so bookmarks and resume land on the exact line
+        html.push('<p class="' + (cls + ' stanza').trim() + '">');
+        lines.forEach(function (ln) {
+          html.push('<span class="ln" data-b="' + bi + '">' + ln + '</span>');
+          blocks.push({ sec: si, len: strip(ln).length, text: strip(ln) }); bi++;
+        });
+        html.push('</p>');
+      });
+      if (s.n) html.push('<div class="notes">' + s.n.map(function (n) { return '<p dir="auto">' + n.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</p>'; }).join('') + '</div>');
+      html.push('</section>');
+    });
+    html.push('<span id="endMark"></span>');
+    flow.innerHTML = html.join('');
+    blocks.forEach(function (b, i) { b.el = flow.querySelector('[data-b="' + i + '"]'); });
+    secEls = Array.prototype.slice.call(flow.querySelectorAll('.sec'));
+  })();
+
+  /* ---------- layout & pagination ---------- */
+  var page = 0, pages = 1, stride = 0, blockPage = [], secPage = [];
+  var GAP = 48;
+  function applyStyle() {
+    var root = document.documentElement;
+    if (S.skin === 'auto') root.removeAttribute('data-skin'); else root.setAttribute('data-skin', S.skin);
+    root.style.setProperty('--fs', S.fs + 'px');
+    root.style.setProperty('--lh', SPACING[S.sp][1]);
+    root.style.setProperty('--f-text', FONTS[S.font][1]);
+    root.style.setProperty('--dim', S.dim / 100);
+    document.body.classList.toggle('paged', S.mode === 'paged');
+    document.body.classList.toggle('scroll', S.mode === 'scroll');
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', getComputedStyle(root).getPropertyValue('--bg').trim() || '#efe4cc');
+  }
+  function layout(keepBlock) {
+    var anchor = keepBlock != null ? keepBlock : S.pos;
+    var W = stage.clientWidth - parseFloat(getComputedStyle(stage).paddingLeft) - parseFloat(getComputedStyle(stage).paddingRight);
+    var maxW = Math.max(18, S.fs) * 30; // keep lines near a comfortable measure
+    var extra = MARGINS[S.mg][1];
+    var w = Math.floor(Math.min(W - extra * 2, maxW));
+    pager.style.width = w + 'px';
+    pager.style.left = '0'; pager.style.right = '0';
+    pager.style.top = '6px'; pager.style.bottom = '0';
+    flow.classList.remove('anim');
+    if (S.mode === 'paged') {
+      var h = Math.floor(pager.clientHeight);
+      flow.style.height = h + 'px';
+      flow.style.width = w + 'px';
+      flow.style.columnWidth = w + 'px';
+      flow.style.columnGap = GAP + 'px';
+      flow.style.transform = 'translateX(0)';
+      stride = w + GAP;
+      var fr = flow.getBoundingClientRect();
+      var endR = $('endMark').getBoundingClientRect();
+      pages = Math.max(1, Math.round((fr.right - endR.right) / stride) + 1);
+      blockPage = blocks.map(function (b) { return Math.max(0, Math.floor((fr.right - b.el.getBoundingClientRect().right + 4) / stride)); });
+    } else {
+      flow.style.height = ''; flow.style.width = ''; flow.style.columnWidth = ''; flow.style.columnGap = ''; flow.style.transform = '';
+      pages = 1; blockPage = [];
+    }
+    secPage = secStart.map(function (b) { return blockPage[b] || 0; });
+    goToBlock(anchor, false);
+  }
+  function absTop(el) { return el.getBoundingClientRect().top - pager.getBoundingClientRect().top + pager.scrollTop; }
+  function blockAtPage(p) {
+    // last block whose first fragment starts on or before page p
+    var lo = 0, hi = blocks.length - 1, ans = 0;
+    while (lo <= hi) { var mid = (lo + hi) >> 1; if (blockPage[mid] <= p) { ans = mid; lo = mid + 1; } else hi = mid - 1; }
+    return ans;
+  }
+  function goToBlock(bi, anim) {
+    bi = Math.max(-1, Math.min(blocks.length - 1, bi | 0));
+    if (S.mode === 'paged') {
+      setPage(bi < 0 ? 0 : (blockPage[bi] || 0), anim);
+    } else {
+      pager.scrollTop = bi < 0 ? 0 : absTop(blocks[bi].el) - 12;
+      S.pos = bi; save(); updateUi();
+    }
+  }
+  function setPage(p, anim) {
+    p = Math.max(0, Math.min(pages - 1, p));
+    page = p;
+    flow.classList.toggle('anim', !!anim);
+    flow.style.transform = 'translateX(' + (p * stride) + 'px)';
+    var a = p === 0 ? -1 : blockAtPage(p);
+    // anchor on the first block that starts on this page; fall back to the block carried over from the previous page
+    while (a > 0 && blockPage[a - 1] === p) a--;
+    S.pos = a;
+    save(); updateUi();
+  }
+  function next() { if (S.mode === 'paged') { if (page < pages - 1) setPage(page + 1, true); } else pager.scrollBy({ top: pager.clientHeight * .85, behavior: 'smooth' }); }
+  function prev() { if (S.mode === 'paged') { if (page > 0) setPage(page - 1, true); } else pager.scrollBy({ top: -pager.clientHeight * .85, behavior: 'smooth' }); }
+
+  /* ---------- running header/footer ---------- */
+  function currentSec() { return blocks[S.pos] ? blocks[S.pos].sec : 0; }
+  function onCoverNow() { return S.pos < 0; }
+  function minutesLeft() {
+    var si = currentSec(), end = si + 1 < secStart.length ? secStart[si + 1] : blocks.length, c = 0;
+    var from = Math.max(0, S.pos);
+    for (var i = from; i < end; i++) c += blocks[i].len;
+    return Math.max(1, Math.round(c / 650)); // calm prayerful pace
+  }
+  function updateUi() {
+    var si = currentSec(), s = BOOK.sections[si];
+    var onCover = onCoverNow();
+    var title = onCover ? BOOK.title : s.t;
+    $('runTitle').textContent = title;
+    $('barTitle').textContent = onCover ? BOOK.title : s.t + (s.st ? ' — ' + s.st : '');
+    var pct;
+    if (S.mode === 'paged') {
+      pct = pages > 1 ? Math.round(page / (pages - 1) * 100) : 100;
+      $('runPage').textContent = onCover ? '' : ar(page + 1) + ' / ' + ar(pages);
+      $('pgNow').textContent = 'صفحة ' + ar(page + 1) + ' من ' + ar(pages);
+      $('slider').max = pages - 1; $('slider').value = page;
+    } else {
+      var max = pager.scrollHeight - pager.clientHeight;
+      pct = max > 0 ? Math.round(pager.scrollTop / max * 100) : 100;
+      $('runPage').textContent = ar(pct) + '٪';
+      $('pgNow').textContent = 'تمرير';
+      $('slider').max = 1000; $('slider').value = max > 0 ? Math.round(pager.scrollTop / max * 1000) : 0;
+    }
+    $('pgPct').textContent = ar(pct) + '٪';
+    $('runLeft').textContent = onCover ? '' : 'باقي ' + minuteWord(minutesLeft()) + ' في هذه الصلاة';
+    $('bMark').classList.toggle('on', markIndex() >= 0);
+  }
+  function minuteWord(m) { return m === 1 ? 'دقيقة' : m === 2 ? 'دقيقتين' : (m <= 10 ? ar(m) + ' دقائق' : ar(m) + ' دقيقة'); }
+
+  /* ---------- input: taps, swipes, keys ---------- */
+  var down = null;
+  pager.addEventListener('pointerdown', function (e) { if (e.button && e.button !== 0) return; down = { x: e.clientX, y: e.clientY, t: Date.now() }; });
+  pager.addEventListener('pointerup', function (e) {
+    if (!down) return;
+    var dx = e.clientX - down.x, dy = e.clientY - down.y, dt = Date.now() - down.t; down = null;
+    var sel = window.getSelection && String(window.getSelection());
+    if (S.mode === 'paged' && Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3 && (e.pointerType !== 'mouse' || !sel)) {
+      if (sel && window.getSelection().removeAllRanges) window.getSelection().removeAllRanges();
+      if (dx > 0) next(); else prev(); return;
+    }
+    if (sel && sel.length > 0) return;
+    if (Math.abs(dx) < 10 && Math.abs(dy) < 10 && dt < 600) {
+      if (document.body.classList.contains('chrome')) { toggleChrome(false); return; }
+      var r = pager.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width;
+      if (S.mode === 'paged') { if (fx < 0.34) next(); else if (fx > 0.66) prev(); else toggleChrome(true); }
+      else toggleChrome(true);
+    }
+  });
+  pager.addEventListener('pointercancel', function () { down = null; });
+  document.addEventListener('keydown', function (e) {
+    if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName) && e.target.type !== 'checkbox') return;
+    if (openSheet && e.key === 'Escape') { closeSheets(); return; }
+    if (openSheet) return;
+    if (e.key === 'ArrowLeft' || e.key === 'PageDown' || (e.key === ' ' && !e.shiftKey)) { e.preventDefault(); next(); }
+    else if (e.key === 'ArrowRight' || e.key === 'PageUp' || (e.key === ' ' && e.shiftKey)) { e.preventDefault(); prev(); }
+    else if (e.key === 'Home') goToBlock(0, true);
+  });
+  var scrollT;
+  pager.addEventListener('scroll', function () {
+    if (S.mode !== 'scroll') return;
+    clearTimeout(scrollT);
+    scrollT = setTimeout(function () {
+      var top = pager.scrollTop + 20, lo = 0, hi = blocks.length - 1, ans = -1;
+      while (lo <= hi) { var mid = (lo + hi) >> 1; if (absTop(blocks[mid].el) <= top) { ans = mid; lo = mid + 1; } else hi = mid - 1; }
+      S.pos = ans; save(); updateUi();
+    }, 80);
+  }, { passive: true });
+
+  /* ---------- chrome & sheets ---------- */
+  var openSheet = null;
+  function toggleChrome(on) { document.body.classList.toggle('chrome', on); }
+  function openS(id) {
+    closeSheets(true);
+    openSheet = id; $(id).classList.add('open'); $(id).setAttribute('aria-hidden', 'false'); $('scrim').classList.add('open');
+  }
+  function closeSheets(keep) {
+    ['toc', 'settings'].forEach(function (id) { $(id).classList.remove('open'); $(id).setAttribute('aria-hidden', 'true'); });
+    $('scrim').classList.remove('open'); openSheet = null;
+    if (!keep) toggleChrome(false);
+  }
+  $('scrim').addEventListener('click', function () { closeSheets(); });
+  $('bTocClose').addEventListener('click', function () { closeSheets(); });
+  $('bToc').addEventListener('click', function () { renderToc(); openS('toc'); });
+  $('bSet').addEventListener('click', function () { renderSettings(); openS('settings'); });
+  $('slider').addEventListener('input', function () {
+    if (S.mode === 'paged') setPage(+this.value, false);
+    else { var max = pager.scrollHeight - pager.clientHeight; pager.scrollTop = max * (+this.value / 1000); }
+  });
+  function tab(which) {
+    $('tabC').setAttribute('aria-selected', which === 'c'); $('tabB').setAttribute('aria-selected', which === 'b');
+    $('tocList').hidden = which !== 'c'; $('bmList').hidden = which !== 'b';
+    if (which === 'b') renderMarks();
+  }
+  $('tabC').addEventListener('click', function () { tab('c'); });
+  $('tabB').addEventListener('click', function () { tab('b'); });
+
+  function renderToc() {
+    var cur = currentSec();
+    $('tocList').innerHTML = BOOK.sections.map(function (s, i) {
+      var first = blocks[secStart[i] + 1] ? blocks[secStart[i] + 1].text : '';
+      var pg = S.mode === 'paged' ? 'ص ' + ar(secPage[i] + 1) : '';
+      return '<button class="item' + (i === cur && S.pos >= 0 ? ' cur' : '') + '" data-go="' + secStart[i] + '"><span class="n">' + ar(i + 1) + '</span><span class="nm">' + s.t + '</span><span class="pg">' + pg + '</span><span class="pv">' + (s.st || first).slice(0, 90) + '</span></button>';
+    }).join('');
+    var c = $('tocList').querySelector('.cur'); if (c) setTimeout(function () { c.scrollIntoView({ block: 'center' }); }, 30);
+  }
+  $('tocList').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-go]'); if (!b) return;
+    closeSheets(); goToBlock(+b.dataset.go, false);
+  });
+
+  /* ---------- bookmarks ---------- */
+  function markIndex() {
+    if (S.mode === 'paged') {
+      for (var i = 0; i < S.marks.length; i++) { var m = S.marks[i]; if (blockPage[m.b] === page) return i; }
+      return -1;
+    }
+    for (var j = 0; j < S.marks.length; j++) if (S.marks[j].b === S.pos) return j;
+    return -1;
+  }
+  $('bMark').addEventListener('click', function () {
+    var i = markIndex();
+    if (S.pos < 0) { toast('افتح صلاة أولًا لإضافة علامة'); return; }
+    if (i >= 0) { S.marks.splice(i, 1); toast('أُزيلت العلامة'); }
+    else {
+      var b = S.pos, bk = blocks[b];
+      S.marks.push({ b: b, s: bk.sec, txt: (bk.len ? bk.text : (blocks[b + 1] || bk).text).slice(0, 80), at: Date.now() });
+      S.marks.sort(function (a, z) { return a.b - z.b; });
+      toast('تمت إضافة علامة');
+    }
+    save(); updateUi();
+  });
+  function renderMarks() {
+    if (!S.marks.length) { $('bmList').innerHTML = '<div class="empty">لا توجد علامات بعد.<br>اضغط على رمز العلامة في الأعلى لحفظ الصفحة التي تصلي منها.</div>'; return; }
+    $('bmList').innerHTML = S.marks.map(function (m, i) {
+      var s = BOOK.sections[m.s] || { t: '' };
+      return '<div class="item" style="cursor:default"><span class="n">❖</span><button class="nm" data-go="' + m.b + '" style="border:0;background:none;text-align:right;cursor:pointer;padding:0">' + s.t + '</button><button class="bm-del" data-del="' + i + '" aria-label="حذف العلامة">حذف</button><span class="pv">' + m.txt.replace(/</g, '&lt;') + '</span></div>';
+    }).join('');
+  }
+  $('bmList').addEventListener('click', function (e) {
+    var d = e.target.closest('[data-del]');
+    if (d) { S.marks.splice(+d.dataset.del, 1); save(); renderMarks(); updateUi(); return; }
+    var g = e.target.closest('[data-go]');
+    if (g) { closeSheets(); goToBlock(+g.dataset.go, false); flash(+g.dataset.go); }
+  });
+  function flash(bi) { var el = blocks[bi] && blocks[bi].el; if (!el) return; el.classList.add('mark'); setTimeout(function () { el.classList.remove('mark'); }, 1600); }
+
+  /* ---------- settings ---------- */
+  function seg(id, map, key, after) {
+    var el = $(id);
+    el.innerHTML = Object.keys(map).map(function (k) {
+      var st = id === 'fonts' ? ' style="font-family:' + map[k][1].replace(/"/g, '&quot;') + '"' : '';
+      return '<button data-k="' + k + '" aria-pressed="' + (S[key] === k) + '"' + st + '>' + map[k][0] + '</button>';
+    }).join('');
+    el.onclick = function (e) { var b = e.target.closest('button'); if (!b) return; S[key] = b.dataset.k; save(); renderSettings(); relayout(); if (after) after(); };
+  }
+  function renderSettings() {
+    $('skins').innerHTML = Object.keys(SKINS).map(function (k) {
+      var c = SKINS[k][1];
+      var sty = c ? 'background:' + c[0] + ';color:' + c[1] : 'background:linear-gradient(135deg,#efe4cc 50%,#1d1a16 50%);color:#a9802f';
+      return '<button class="sw" data-k="' + k + '" aria-pressed="' + (S.skin === k) + '"><i style="' + sty + '">ب</i>' + SKINS[k][0] + '</button>';
+    }).join('');
+    $('skins').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; S.skin = b.dataset.k; save(); applyStyle(); renderSettings(); };
+    $('fsOut').textContent = ar(S.fs);
+    seg('fonts', FONTS, 'font'); seg('spacing', SPACING, 'sp'); seg('margins', MARGINS, 'mg');
+    seg('modes', MODES, 'mode');
+    $('dimR').value = S.dim; $('wake').checked = !!S.wake;
+  }
+  function relayout() { var keep = S.pos; applyStyle(); requestAnimationFrame(function () { layout(keep); }); }
+  $('fsDn').addEventListener('click', function () { S.fs = Math.max(15, S.fs - 1); save(); $('fsOut').textContent = ar(S.fs); relayout(); });
+  $('fsUp').addEventListener('click', function () { S.fs = Math.min(40, S.fs + 1); save(); $('fsOut').textContent = ar(S.fs); relayout(); });
+  $('dimR').addEventListener('input', function () { S.dim = +this.value; save(); applyStyle(); });
+
+  /* keep the screen awake while praying */
+  var lock = null;
+  function wantWake() {
+    if (!S.wake) { if (lock) { lock.release().catch(function () {}); lock = null; } return; }
+    if (!('wakeLock' in navigator)) { toast('جهازك لا يدعم إبقاء الشاشة مضاءة من هنا'); return; }
+    navigator.wakeLock.request('screen').then(function (l) { lock = l; l.addEventListener('release', function () { lock = null; }); })
+      .catch(function () { toast('تعذر إبقاء الشاشة مضاءة'); });
+  }
+  $('wake').addEventListener('change', function () { S.wake = this.checked; save(); wantWake(); if (S.wake) toast('ستبقى الشاشة مضاءة أثناء القراءة'); });
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && S.wake && !lock) wantWake(); });
+
+  var tt;
+  function toast(msg) { var t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(function () { t.classList.remove('show'); }, 1800); }
+
+  /* ---------- start ---------- */
+  applyStyle();
+  var rz;
+  window.addEventListener('resize', function () { clearTimeout(rz); var keep = S.pos; rz = setTimeout(function () { layout(keep); }, 150); });
+  if (window.matchMedia) { var mq = window.matchMedia('(prefers-color-scheme: dark)'); if (mq.addEventListener) mq.addEventListener('change', applyStyle); }
+  layout(S.pos);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { layout(S.pos); });
+  if (S.wake) wantWake();
+})();
+</script>
+
+<script>
+if ('serviceWorker' in navigator) { window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); }); }
+</script>
+</body>
+</html>
